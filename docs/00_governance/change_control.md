@@ -108,6 +108,8 @@
 | CR-087 | 2026-11-25 | correction | 사용자 지시 (2026-11-25): "권장 순서대로 진행해"(개선 점검 3순위) | **워크플로 액션을 Node 24로 도는 최신 메이저로 올린다.** 모든 잡이 "Node.js 20 is deprecated … forced to run on Node.js 24" 경고를 냈다. checkout v7, setup-node v7, upload-artifact v7, upload-pages-artifact v5, configure-pages v6, deploy-pages v5, pnpm/action-setup v6. changesets/action은 v2의 입력·동작 변경 때문에 v1을 유지한다 | JOB-CI-001~008, JOB-REL-001 | 원장 v0.82(CR-087 절), `.github/workflows/*.yml` | closed |
 | CR-088 | 2026-11-26 | correction | 사용자 결정 (2026-11-26): 개발 도구 메이저 중 Node 22 이상만 지원하는 도구의 처리로 "소비자는 Node 20 유지" | **소비자 Node 20 약속은 두고, 저장소 개발·verify 매트릭스를 Node 22·24로 옮긴다.** vitest 5, tsup 9, changesets 3, jsdom 31, size-limit 14의 `engines.node`가 Node 22 이상이다. NFR-005의 Node 20 측정은 consumers 잡(JOB-CI-006)이 Node 22로 만든 tarball과 토큰 CLI를 Node 20에서 돌리는 방식으로 바꾼다 | NFR-005, FR-DX-006 AC-4, JOB-CI-006 | SRS v1.34(NFR-005, §43), RTM v0.27, 시스템 아키텍처 v0.5, 인프라 운영 v0.13(§4), 비동기 작업 v0.18(§2.8b), 검증 계획 v0.28, 원장 v0.84(CR-088 절), `.github/workflows/*.yml`, `package.json` `engines`, `README.md` | closed |
 | CR-089 | 2026-11-27 | correction | 사용자 지시 (2026-11-25): "권장 순서대로 진행해"(개선 점검 4순위, 개발 도구 메이저) | **개발 도구를 최신 메이저로 올린다. 도구마다 PR 하나로 하고, 각 PR은 발행 산출물(`dist`)이 바뀌지 않음을 보인다.** 첫 PR은 eslint 10(@eslint/js 10, globals 17, typescript-eslint 8.74). 이어서 vite 8·@vitejs/plugin-react 6, vitest 5, tsup 9, TypeScript 7, Playwright 1.65, changesets 3, size-limit 14, jsdom 31, @types/node | NFR-002, NFR-005, ADR-009 | 보안 아키텍처 §3.2, 원장 v0.85(CR-089 절), `package.json`, `pnpm-lock.yaml` | open |
+| CR-090 | 2026-12-01 | correction | 사용자 지시 (2026-11-25): "권장 순서대로 진행해"의 개발 도구 갱신 중 발견. 릴리스 audit 게이트(NFR-002) 유지 | **새로 공개된 보안 권고 4건을 정리해 `pnpm audit --audit-level high`를 0건으로 되돌린다.** `cross-spawn` 7.0.6(critical, GHSA-ghv9-86vm-4v8m, `@changesets/cli` 2.31.0 경로)은 overrides로 7.1.2, 문서 사이트 `react-router` 7.18.2(high GHSA-2rq8-3rm6-2w8f·GHSA-qhgm-jj2j-75wj, moderate GHSA-mjj8-rxh9-q8f5)는 `react-router-dom` ^7.18.7과 override 7.18.7 | NFR-002, JOB-REL-001 | 보안 아키텍처 §3.2, 원장 v0.88(CR-090 절), `package.json` overrides, `apps/docs/package.json`, `pnpm-lock.yaml` | open |
+| CR-091 | 2026-12-01 | correction | DEV-073 (Deploy Docs run 126 실패, 2026-12-01). 배포 잡 신뢰성 | **Pages artifact가 run의 artifact 목록에 보일 때까지 기다린 뒤 배포한다.** `deploy-pages`가 업로드 약 0.5초 뒤 목록을 한 번 조회해 `github-pages`를 찾지 못하는 실패가 v4(run 114·118·120)와 v5(run 126)에서 되풀이됐다. 재실행은 artifact가 중복돼 다시 실패한다 | DEV-073, JOB-BUILD-004, FR-DOC-001 | 비동기 작업 v0.19(§2 머리말), 원장 v0.88(DEV-073, CR-091 절), `.github/workflows/deploy-docs.yml` | open |
 
 유형: `scope`(범위 변경), `design`(설계 변경), `implementation`(구현 편차 DEV-### 처리), `correction`(문서 오류 수정)
 
@@ -1126,3 +1128,25 @@ CR-041 구현 cascade와 로컬 검증은 2026-09-14에 종료했다. 사용자�
 | PR 3 · vitest 5 | vitest·@vitest/browser-playwright 5.1.2. Vitest 5가 상위 디렉터리 설정 탐색을 없애 react 패키지 시험 스크립트에 `--config ../../vitest.config.ts`를 붙인다. 발행 `dist` 동일, 내부 patch changeset |
 | PR 1 · eslint 10 | eslint 9.39.4 → 10.15.0, @eslint/js 9.39.4 → 10.0.1, globals 15.15.0 → 17.14.0, typescript-eslint 8.73.0 → 8.74.0(eslint 10 peer 지원). 설정 파일 변경 없음. 검사 대상 229개 파일이 9와 같고 지적 0건. `pnpm audit --audit-level high` 0건. lockfile 변경은 eslint 계열 트리뿐이다 |
 | CI · 종료 | 마지막 도구 PR의 CI 통과로 닫는다 |
+
+## CR-090 보안 권고 정리: cross-spawn, react-router (2026-12-01)
+
+| 항목 | 기록 |
+| --- | --- |
+| 유형 / 상태 | correction / open |
+| 근거 | 2026-12-01 CR-089 PR 3(vitest 5) 검증 중 `pnpm audit --audit-level high`가 4건을 보고했다. 모두 그 PR이 건드리지 않은 의존성에 새로 공개된 권고다. critical: `cross-spawn` >=7.0.0 <7.1.0, GHSA-ghv9-86vm-4v8m(Windows에서 배치 파일 실행 시 명령 주입), 경로 `@changesets/cli` 2.31.0 > `@changesets/git` > `spawndamnit` 3.0.1(`^7.0.5`). high 2건·moderate 1건: `react-router` <7.18.5, GHSA-2rq8-3rm6-2w8f(SSR 라우트 manifest 확장 DoS), GHSA-qhgm-jj2j-75wj(turbo-stream 역직렬화 prototype pollution), GHSA-mjj8-rxh9-q8f5(meta refresh 속성 XSS), 경로 문서 사이트 `react-router-dom` 7.18.1. PR CI는 audit을 돌리지 않고 릴리스 audit 게이트가 실패한다 |
+| 설계 | ① `pnpm.overrides`에 `cross-spawn@>=7.0.0 <7.1.0` → 7.1.2를 더한다(`spawndamnit` 최신 3.0.1이 `^7.0.5`라 상위 갱신으로는 풀리지 않는다) ② 문서 사이트 `react-router-dom` `^7.0.0` → `^7.18.7`, 기존 override `react-router@>=7.12.0 <7.18.2` → 7.18.2를 `react-router@>=7.0.0 <7.18.5` → 7.18.7로 바꾼다 |
+| 경계 | 발행 세 패키지는 두 의존성을 쓰지 않는다(`cross-spawn`은 개발 도구, `react-router`는 문서 사이트). 패키지 변경 없음 |
+| 검증 (로컬) | 원장 CR-090 절 |
+| CI · 종료 | PR CI 통과로 닫는다 |
+
+## CR-091 Pages 배포 전 artifact 목록 대기 (2026-12-01)
+
+| 항목 | 기록 |
+| --- | --- |
+| 유형 / 상태 | correction / open |
+| 근거 | DEV-073. Deploy Docs run 126(`1a3150d`)에서 `upload-pages-artifact@v5`가 19:50:44.88에 `github-pages`를 확정했고, 19:50:45.37에 `deploy-pages@v5`가 "Found 1 artifact(s)"(먼저 올린 `lighthouse-report`) 뒤 "No artifacts named github-pages were found"로 실패했다. v4에서도 run 114·118·120이 같은 메시지로 실패했고(114·118은 재실행 통과, 120은 재실행에서 "Multiple artifacts named github-pages … count is 2"), CR-087의 v5 갱신으로 풀리지 않았다. 최근 배포 9회 중 4회다 |
+| 설계 | `deploy-docs.yml`에 업로드와 배포 사이 단계를 둔다: `gh api repos/{repo}/actions/runs/{run_id}/artifacts?name=github-pages`의 `total_count`가 1 이상이 될 때까지 2초 간격으로 최대 30회(60초) 확인하고, 끝내 안 보이면 오류로 끝낸다. 잡 권한에 `actions: read`를 더한다 |
+| 경계 | 빌드·게이트·배포 산출물은 그대로다. 실패 원인이 목록 지연이 아니라면 이 단계가 60초 뒤 실패해 원인을 드러낸다 |
+| 검증 (로컬) | actionlint 통과. 같은 조회를 run 126에 보내 `total_count` 1을 확인했다 |
+| CI · 종료 | 병합 뒤 Deploy Docs 실행 통과로 닫는다. 같은 실패가 되풀이되는지 이후 배포를 본다 |

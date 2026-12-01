@@ -1,6 +1,6 @@
 # Conductor Design System CI 잡과 릴리스 파이프라인
 
-> 상태: review | 버전: v0.18 | 갱신일: 2026-11-26
+> 상태: review | 버전: v0.19 | 갱신일: 2026-12-01
 
 ## 0. 문서 재해석
 
@@ -12,7 +12,7 @@ Conductor Design System에는 큐, 워커 런타임, dead letter queue, 사용�
 
 ## 2. Job 카탈로그
 
-**타임아웃 열의 뜻 (CR-084).** 별도 CI 잡으로 도는 JOB-CI-003·005·006·007·008과 JOB-REL-001은 그 잡의 `timeout-minutes`다. 넘기면 GitHub가 잡을 중단하고, 실행기를 붙잡지 않는다. JOB-BUILD-001~004와 JOB-CI-001·002·004는 verify 잡 안의 단계라 열의 값은 단계 예산이다. 단계마다 걸지 않고 verify 잡 전체에 20분을 건다. 목록 밖의 잡도 상한을 둔다: release.yml의 version 잡 10분, deploy-docs.yml 15분. 값은 최근 정상 실행 시간의 두 배 이상이다(원장 CR-084 절).
+**타임아웃 열의 뜻 (CR-084).** 별도 CI 잡으로 도는 JOB-CI-003·005·006·007·008과 JOB-REL-001은 그 잡의 `timeout-minutes`다. 넘기면 GitHub가 잡을 중단하고, 실행기를 붙잡지 않는다. JOB-BUILD-001~004와 JOB-CI-001·002·004는 verify 잡 안의 단계라 열의 값은 단계 예산이다. 단계마다 걸지 않고 verify 잡 전체에 20분을 건다. 목록 밖의 잡도 상한을 둔다: release.yml의 version 잡 10분, deploy-docs.yml 15분. 값은 최근 정상 실행 시간의 두 배 이상이다(원장 CR-084 절). deploy-docs.yml은 Pages artifact를 올린 뒤 그 run의 artifact 목록에 보일 때까지 최대 60초 기다리고 배포한다. 목록이 업로드보다 늦게 갱신돼 `deploy-pages`가 실패했다(DEV-073, CR-091).
 
 | Job ID | 작업 | 트리거 | 병렬 가능 | 선행 Job | 재시도 | 타임아웃 |
 | --- | --- | --- | --- | --- | --- | --- |

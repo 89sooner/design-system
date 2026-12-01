@@ -32,6 +32,8 @@ jobs:
     # Job ceiling from the job catalog (async jobs §1, CR-084): a hang fails the job instead of holding a runner.
     timeout-minutes: 15
     permissions:
+      # actions: read lets the wait step below list this run's artifacts (CR-091).
+      actions: read
       contents: read
       pages: write
       id-token: write
@@ -83,6 +85,27 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: apps/docs/dist
+
+      # DEV-073 · CR-091: the run's artifact list can lag the upload. deploy-pages looks the artifact up
+      # once, so in runs 114, 118, 120 (v4) and 126 (v5) it saw only lighthouse-report and failed with
+      # "No artifacts named github-pages", about half a second after the upload finalized. A re-run
+      # uploads a second github-pages artifact and then fails on the duplicate, so wait here instead.
+      - name: wait until the Pages artifact is listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          for attempt in $(seq 1 30); do
+            count="$(gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts?name=github-pages" --jq '.total_count')"
+            if [ "${count:-0}" -ge 1 ]; then
+              echo "github-pages listed after $attempt check(s)"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::the github-pages artifact was not listed within 60 seconds"
+          exit 1
 
       - id: deployment
         uses: actions/deploy-pages@v5
