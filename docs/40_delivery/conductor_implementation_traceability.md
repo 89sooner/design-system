@@ -1,6 +1,6 @@
 # Conductor Design System 구현 추적 원장
 
-> 상태: review | 버전: v0.88 | 갱신일: 2026-12-01
+> 상태: review | 버전: v0.89 | 갱신일: 2026-12-01
 
 ## 1. 목적과 갱신 규칙
 
@@ -274,7 +274,7 @@ PR Search 소비처의 `DEV-380`이 트리거다: 화면 계약이 최대 20계�
 
 | DEV ID | 발견일 | 유형 | 내용 | 관련 ID | 처리 CR | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
-| DEV-073 | 2026-12-01 | CI 실패 (배포) | **Deploy Docs가 방금 올린 Pages artifact를 찾지 못해 실패한다.** `deploy-pages`가 업로드 직후 run의 artifact 목록을 한 번 조회하는데, 그 목록에 `github-pages`가 아직 없다. run 126(2026-12-01, v5): 19:50:44.88 업로드 확정, 19:50:45.37 "Found 1 artifact(s)" 뒤 "No artifacts named github-pages were found". v4에서 run 114·118·120도 같았다(재실행은 114·118 통과, 120은 중복 artifact로 실패). CR-087의 v5 갱신으로 풀리지 않았다. 이 실패 동안 문서 사이트는 직전 배포로 남는다(run 126 실패로 `1a3150d`가 배포되지 않음). 수정: 배포 전 목록에 보일 때까지 기다린다(CR-091) | FR-DOC-001, JOB-BUILD-004 | CR-091 | open |
+| DEV-073 | 2026-12-01 | CI 실패 (배포) | **Deploy Docs가 방금 올린 Pages artifact를 찾지 못해 실패한다.** `deploy-pages`가 업로드 직후 run의 artifact 목록을 한 번 조회하는데, 그 목록에 `github-pages`가 아직 없다. run 126(2026-12-01, v5): 19:50:44.88 업로드 확정, 19:50:45.37 "Found 1 artifact(s)" 뒤 "No artifacts named github-pages were found". v4에서 run 114·118·120도 같았다(재실행은 114·118 통과, 120은 중복 artifact로 실패). CR-087의 v5 갱신으로 풀리지 않았다. 이 실패 동안 문서 사이트는 직전 배포로 남는다(run 126 실패로 `1a3150d`가 배포되지 않음). 수정: 배포 전 목록에 보일 때까지 기다린다(CR-091). 확인(2026-12-01): Deploy Docs #127에서 대기 단계가 두 번째 조회에서 artifact를 보고 배포가 통과했다 | FR-DOC-001, JOB-BUILD-004 | CR-091 | closed |
 | DEV-072 | 2026-11-27 | 외부 도구 편차 | **Vite 8 기본 설정으로 빌드하면 `:dir(rtl)` 미러링이 사라진다.** Vite 8은 CSS를 Lightning CSS로 minify하고 기본 target(Chrome 111·Edge 111·Firefox 114·Safari 16.4)에 맞춰 문법을 낮춘다. Chrome은 120부터 `:dir()`을 지원하므로 Lightning CSS가 `@conductor-by-89soone/css`의 `:dir(rtl)` 규칙 8개를 모두 `:is(:lang(ae),:lang(ar),…)`로 바꾼다. 이 선택자는 문서 언어를 보고 `dir` 속성을 보지 않아, `dir="rtl"`만 준 화면에서 FR-CSS-006 미러링이 일어나지 않는다. 문서 사이트를 Vite 8로 올리며 발견했다: `[webkit] NFR-005 · FR-CSS-006: the switch thumb mirrors under dir=rtl`가 기대 -9, 실제 9로 실패. 발행 CSS는 그대로이고 문서 사이트는 `css.lightningcss.exclude: Features.DirSelector`로 고쳤다(CR-089 PR 2). 남은 영향: Vite 8 이상 또는 Lightning CSS를 `:dir()` 미지원 target으로 쓰는 소비자. agent-ai-platform은 Vite 6이고 RTL 화면이 없다. 다음 단계(사용자 결정 대기): 소비자 안내를 패키지 README에 넣을지, 소비자 매트릭스(JOB-CI-006)에 Vite 8 소비자를 더할지 | FR-CSS-006, NFR-005, JOB-CI-006 | CR-089 | open |
 | DEV-071 | 2026-11-25 | 문서·구현 불일치 | **작업 목록의 잡 타임아웃이 워크플로에 걸려 있지 않다.** 비동기 작업 §1은 JOB-CI-002(5분)·JOB-CI-003(3분)·JOB-CI-005(10분)·JOB-CI-006(15분)·JOB-CI-007(10분)·JOB-CI-008(20분)·JOB-REL-001(5분)에 타임아웃을 적었지만 `ci.yml`·`visual-baselines.yml`·`release.yml`에는 `timeout-minutes`가 하나도 없었다. 2026-11-24 main CI #329에서 cross-browser 잡이 브라우저 내려받기로 18분 멈췄다. JOB-CI-007은 CR-083으로 걸었다. 나머지는 목록 값이 잡 전체인지 시험 단계인지 정해야 한다. JOB-CI-003(3분)은 최근 잡 시간 3분 30초 ~ 4분보다 짧고, JOB-CI-005(10분)는 최대 8분 25초와 가깝다. CR-084: 사용자가 권장안을 골라 모든 워크플로 잡에 상한을 걸고 목록 값을 맞췄다(JOB-CI-003 10분, JOB-CI-005 15분, JOB-REL-001 15분, verify 20분) | JOB-CI-002~008, JOB-REL-001 | CR-083, CR-084 | closed |
 | DEV-070 | 2026-11-24 | CI 첫 로드 지연 (결함 후보에서 정정) | **WebKit에서 문서 사이트 라우트가 Suspense 대체 화면("Loading…")에서 멈춘 적이 있다.** 2026-11-23 PR #111 CI의 cross-browser 잡(JOB-CI-007)에서 `[webkit] NFR-005: every public component page renders without an uncaught error`가 첫 페이지 `/#/components/Button`에서 실패했다. trace에서 load 이벤트가 오고 라우트 청크(`index-BUcTvsV8.js`, `catalog-Dc_Du9CD.js`와 CSS·`relation`·`overlay`·`guides`·`interaction`·`contrast-report`)가 모두 0.3초 안에 200으로 왔다. 그런데도 `main`은 5초 동안 "Loading…"이었고 `.docs-preview`가 생기지 않았다. 같은 잡의 Firefox와 나머지 7건은 통과했다. 그 PR이 문서 사이트 빌드 102개 파일을 바꾸지 않았고, 같은 입력이 main CI #325에서 통과했으며, 한 번 다시 돌려 통과했다. 그래서 PR 탓은 아니지만 사용자 Safari에서도 일어날 수 있는 결함 후보다. 가설(미확인): Vite의 라우트 preload가 기다리는 스타일시트 `load` 이벤트를 WebKit이 가끔 내지 않아 `lazy()` 프로미스가 끝나지 않는다. 이 세션에는 WebKit이 없어 로컬 재현은 하지 않았다. 다음 단계: WebKit으로 재현하거나, 라우트 로딩에 진단 기록을 붙여 CI에서 관찰한다. 사용자 결정(2026-11-24): "WebKit은 편차로 기록해". 조사(2026-11-25, CR-085): 멈춘 것이 아니라 늦었다. trace 마지막 스냅숏(18.02초)에 `.docs-preview` 7개가 있고 17.55초 프레임은 아직 대체 화면이다. 청크 도착 약 5.3초 뒤에 그려졌다. 로컬 WebKit 첫 로드 780회(CPU 부하 포함)는 0.4 ~ 0.9초, 멈춤 0회. 수정: 각 시험 페이지의 첫 라우트 대기를 15초로 | NFR-005, FR-DX-006 AC-4, JOB-CI-007, W-020 | CR-085 | closed |
@@ -1005,6 +1005,7 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | 계기 | CR-089 PR 3 검증 중 `pnpm audit --audit-level high`: critical 1(`cross-spawn` 7.0.6), high 2·moderate 1(`react-router` 7.18.2) |
 | 기준 | main `1a3150d` |
 | 변경 | `pnpm.overrides`: `cross-spawn@>=7.0.0 <7.1.0` → 7.1.2 추가, `react-router@>=7.12.0 <7.18.2` → 7.18.2를 `react-router@>=7.0.0 <7.18.5` → 7.18.7로. `apps/docs` `react-router-dom` `^7.0.0` → `^7.18.7` |
+| CI · 종료 | PR #126 CI 6잡 통과. 병합 `1290010` 뒤 main CI #369, Release #179, Deploy Docs #127 통과. CR-090 closed |
 | 검증 (로컬) | audit 0건, `cross-spawn`은 모두 7.1.2, `react-router` 7.18.7. build, typecheck, test 968, lighthouse(LCP p75 1636ms), docs e2e 89, lint, check:changesets, `changeset status`(cross-spawn 경로) 통과. 발행 `dist` 83개 파일 sha256 동일 |
 
 ### CR-091 Pages 배포 전 artifact 목록 대기 (2026-12-01)
@@ -1014,4 +1015,4 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | 계기 | DEV-073: Deploy Docs run 126 실패(`deploy-pages@v5`, "No artifacts named github-pages") |
 | 변경 | `deploy-docs.yml`: 업로드 뒤 `actions/runs/{run_id}/artifacts?name=github-pages`를 2초 간격 최대 30회 확인하는 단계, 잡 권한 `actions: read` |
 | 검증 (로컬) | actionlint 통과, run 126에 같은 조회 `total_count` 1 |
-| 남은 확인 | 병합 뒤 Deploy Docs 실행 |
+| CI · 종료 | Deploy Docs #127 통과: 대기 단계 "github-pages listed after 2 check(s)", 이어 `deploy-pages` "Found 2 artifact(s)". DEV-073·CR-091 closed |
