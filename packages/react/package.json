@@ -32,9 +32,9 @@
     }
   },
   "scripts": {
-    "prebuild": "vitest run --project react src/testing/public-components.test.ts",
+    "prebuild": "vitest run --project react --config ../../vitest.config.ts src/testing/public-components.test.ts",
     "build": "tsup",
-    "test": "vitest run --project react",
+    "test": "vitest run --project react --config ../../vitest.config.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
