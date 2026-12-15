@@ -36,6 +36,23 @@ The stylesheet declares this fixed order:
 @layer cdt.reset, cdt.base, cdt.layout, cdt.component, cdt.utility;
 ```
 
+### Keep `:dir()` when your build uses Lightning CSS
+
+The mirroring rules use `:dir(rtl)`. Vite 8 minifies CSS with Lightning CSS for its default browser target, which includes Chrome 111, and Chrome supports `:dir()` only from version 120. Lightning CSS then rewrites every `:dir(rtl)` rule into a `:lang(ar), :lang(fa), …` list. That list follows the page language, not the `dir` attribute, so a page that sets only `dir="rtl"` stops mirroring. Tell Lightning CSS to leave `:dir()` alone:
+
+<!-- consumer-fixture: vite8 (scripts/check-consumer.mjs builds a Vite 8 app with this exact file) -->
+```ts
+// vite.config.ts — needs `lightningcss` as a devDependency
+import { Features } from "lightningcss";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  css: { lightningcss: { exclude: Features.DirSelector } },
+});
+```
+
+Any other pipeline that runs Lightning CSS with targets below Chrome 120 needs the same `exclude`.
+
 ### Keep your reset below Conductor
 
 Unlayered rules outrank every layer. That is what makes your own class overrides easy, and it is also

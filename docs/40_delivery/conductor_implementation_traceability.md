@@ -1,6 +1,6 @@
 # Conductor Design System 구현 추적 원장
 
-> 상태: review | 버전: v0.91 | 갱신일: 2026-12-15
+> 상태: review | 버전: v0.92 | 갱신일: 2026-12-15
 
 ## 1. 목적과 갱신 규칙
 
@@ -1035,4 +1035,14 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | 기준 | main `72d9cd7` |
 | 변경 | `pnpm.overrides`: `ws@>=7.0.0 <7.5.14` → 7.5.15, `ws@>=8.0.0 <8.23.0` → 8.23.2 추가, `minimatch@>=7.0.0 <11.0.1` → 11.0.9를 `minimatch@>=7.0.0 <11.0.10` → 11.0.13으로 |
 | 검증 (로컬) | `pnpm audit --audit-level low` 0건. build, typecheck, test 968, test:a11y 422(1 skip), lighthouse(LCP p75 1548ms, `ws` 경로), lint, size, `changeset status` 통과. 발행 `dist` 83개 파일 sha256 동일 |
+
+### CR-094 Lightning CSS 소비자의 `:dir()` 안내와 Vite 8 소비자 (2026-12-15)
+
+| 범위 | 결과 |
+| --- | --- |
+| 지시 | 사용자 결정(2026-12-15): DEV-072 두 가지 모두, Vite 8 fixture는 README 설정 그대로 |
+| 기준 | main `5be51a7` |
+| 변경 | `packages/css/README.md` Lightning CSS 절과 `consumer-fixture: vite8` 블록, `scripts/check-consumer.mjs`(`readmeFixture`, `rtlMirroring`, vite8 소비자, 소비자별 포트·Vite 버전 표), `.changeset/css-readme-lightningcss-dir.md`(css patch) |
+| 검증 (로컬, Node 20.20.2) | 빌드 뒤 `pnpm check:consumer`: vite18·vite19·next19·vite8 모두 설치·typecheck·빌드·브라우저 통과, `rtlMirroring` 넷 다 ltr `9px`·rtl `-9px`. Next 16.3.1 빌드도 `:dir()`을 유지한다 |
+| 대조 (로컬) | README 블록에서 `exclude`를 지운 채 vite8만 다시 돌리면 `:dir(rtl) must mirror the switch thumb (ltr 9px, rtl 9px)`로 실패한다. 검사가 회귀를 잡는다 |
 
