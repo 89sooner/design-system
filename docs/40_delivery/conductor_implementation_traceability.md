@@ -1,6 +1,6 @@
 # Conductor Design System 구현 추적 원장
 
-> 상태: review | 버전: v0.92 | 갱신일: 2026-12-15
+> 상태: review | 버전: v0.93 | 갱신일: 2026-12-15
 
 ## 1. 목적과 갱신 규칙
 
@@ -275,7 +275,7 @@ PR Search 소비처의 `DEV-380`이 트리거다: 화면 계약이 최대 20계�
 | DEV ID | 발견일 | 유형 | 내용 | 관련 ID | 처리 CR | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
 | DEV-073 | 2026-12-01 | CI 실패 (배포) | **Deploy Docs가 방금 올린 Pages artifact를 찾지 못해 실패한다.** `deploy-pages`가 업로드 직후 run의 artifact 목록을 한 번 조회하는데, 그 목록에 `github-pages`가 아직 없다. run 126(2026-12-01, v5): 19:50:44.88 업로드 확정, 19:50:45.37 "Found 1 artifact(s)" 뒤 "No artifacts named github-pages were found". v4에서 run 114·118·120도 같았다(재실행은 114·118 통과, 120은 중복 artifact로 실패). CR-087의 v5 갱신으로 풀리지 않았다. 이 실패 동안 문서 사이트는 직전 배포로 남는다(run 126 실패로 `1a3150d`가 배포되지 않음). 수정: 배포 전 목록에 보일 때까지 기다린다(CR-091). 확인(2026-12-01): Deploy Docs #127에서 대기 단계가 두 번째 조회에서 artifact를 보고 배포가 통과했다 | FR-DOC-001, JOB-BUILD-004 | CR-091 | closed |
-| DEV-072 | 2026-11-27 | 외부 도구 편차 | **Vite 8 기본 설정으로 빌드하면 `:dir(rtl)` 미러링이 사라진다.** Vite 8은 CSS를 Lightning CSS로 minify하고 기본 target(Chrome 111·Edge 111·Firefox 114·Safari 16.4)에 맞춰 문법을 낮춘다. Chrome은 120부터 `:dir()`을 지원하므로 Lightning CSS가 `@conductor-by-89soone/css`의 `:dir(rtl)` 규칙 8개를 모두 `:is(:lang(ae),:lang(ar),…)`로 바꾼다. 이 선택자는 문서 언어를 보고 `dir` 속성을 보지 않아, `dir="rtl"`만 준 화면에서 FR-CSS-006 미러링이 일어나지 않는다. 문서 사이트를 Vite 8로 올리며 발견했다: `[webkit] NFR-005 · FR-CSS-006: the switch thumb mirrors under dir=rtl`가 기대 -9, 실제 9로 실패. 발행 CSS는 그대로이고 문서 사이트는 `css.lightningcss.exclude: Features.DirSelector`로 고쳤다(CR-089 PR 2). 남은 영향: Vite 8 이상 또는 Lightning CSS를 `:dir()` 미지원 target으로 쓰는 소비자. agent-ai-platform은 Vite 6이고 RTL 화면이 없다. 다음 단계(사용자 결정 대기): 소비자 안내를 패키지 README에 넣을지, 소비자 매트릭스(JOB-CI-006)에 Vite 8 소비자를 더할지 | FR-CSS-006, NFR-005, JOB-CI-006 | CR-089 | open |
+| DEV-072 | 2026-11-27 | 외부 도구 편차 | **Vite 8 기본 설정으로 빌드하면 `:dir(rtl)` 미러링이 사라진다.** Vite 8은 CSS를 Lightning CSS로 minify하고 기본 target(Chrome 111·Edge 111·Firefox 114·Safari 16.4)에 맞춰 문법을 낮춘다. Chrome은 120부터 `:dir()`을 지원하므로 Lightning CSS가 `@conductor-by-89soone/css`의 `:dir(rtl)` 규칙 8개를 모두 `:is(:lang(ae),:lang(ar),…)`로 바꾼다. 이 선택자는 문서 언어를 보고 `dir` 속성을 보지 않아, `dir="rtl"`만 준 화면에서 FR-CSS-006 미러링이 일어나지 않는다. 문서 사이트를 Vite 8로 올리며 발견했다: `[webkit] NFR-005 · FR-CSS-006: the switch thumb mirrors under dir=rtl`가 기대 -9, 실제 9로 실패. 발행 CSS는 그대로이고 문서 사이트는 `css.lightningcss.exclude: Features.DirSelector`로 고쳤다(CR-089 PR 2). 남은 영향: Vite 8 이상 또는 Lightning CSS를 `:dir()` 미지원 target으로 쓰는 소비자. agent-ai-platform은 Vite 6이고 RTL 화면이 없다. 사용자 결정(2026-12-15): 두 가지 모두. 수정(CR-094): css README에 `Features.DirSelector` 제외 안내, JOB-CI-006에 그 README 블록을 그대로 쓰는 Vite 8 소비자와 모든 소비자의 `dir="rtl"` 미러링 검사. PR #130 CI consumers 잡에서 네 소비자 통과 | FR-CSS-006, NFR-005, JOB-CI-006 | CR-089, CR-094 | closed |
 | DEV-071 | 2026-11-25 | 문서·구현 불일치 | **작업 목록의 잡 타임아웃이 워크플로에 걸려 있지 않다.** 비동기 작업 §1은 JOB-CI-002(5분)·JOB-CI-003(3분)·JOB-CI-005(10분)·JOB-CI-006(15분)·JOB-CI-007(10분)·JOB-CI-008(20분)·JOB-REL-001(5분)에 타임아웃을 적었지만 `ci.yml`·`visual-baselines.yml`·`release.yml`에는 `timeout-minutes`가 하나도 없었다. 2026-11-24 main CI #329에서 cross-browser 잡이 브라우저 내려받기로 18분 멈췄다. JOB-CI-007은 CR-083으로 걸었다. 나머지는 목록 값이 잡 전체인지 시험 단계인지 정해야 한다. JOB-CI-003(3분)은 최근 잡 시간 3분 30초 ~ 4분보다 짧고, JOB-CI-005(10분)는 최대 8분 25초와 가깝다. CR-084: 사용자가 권장안을 골라 모든 워크플로 잡에 상한을 걸고 목록 값을 맞췄다(JOB-CI-003 10분, JOB-CI-005 15분, JOB-REL-001 15분, verify 20분) | JOB-CI-002~008, JOB-REL-001 | CR-083, CR-084 | closed |
 | DEV-070 | 2026-11-24 | CI 첫 로드 지연 (결함 후보에서 정정) | **WebKit에서 문서 사이트 라우트가 Suspense 대체 화면("Loading…")에서 멈춘 적이 있다.** 2026-11-23 PR #111 CI의 cross-browser 잡(JOB-CI-007)에서 `[webkit] NFR-005: every public component page renders without an uncaught error`가 첫 페이지 `/#/components/Button`에서 실패했다. trace에서 load 이벤트가 오고 라우트 청크(`index-BUcTvsV8.js`, `catalog-Dc_Du9CD.js`와 CSS·`relation`·`overlay`·`guides`·`interaction`·`contrast-report`)가 모두 0.3초 안에 200으로 왔다. 그런데도 `main`은 5초 동안 "Loading…"이었고 `.docs-preview`가 생기지 않았다. 같은 잡의 Firefox와 나머지 7건은 통과했다. 그 PR이 문서 사이트 빌드 102개 파일을 바꾸지 않았고, 같은 입력이 main CI #325에서 통과했으며, 한 번 다시 돌려 통과했다. 그래서 PR 탓은 아니지만 사용자 Safari에서도 일어날 수 있는 결함 후보다. 가설(미확인): Vite의 라우트 preload가 기다리는 스타일시트 `load` 이벤트를 WebKit이 가끔 내지 않아 `lazy()` 프로미스가 끝나지 않는다. 이 세션에는 WebKit이 없어 로컬 재현은 하지 않았다. 다음 단계: WebKit으로 재현하거나, 라우트 로딩에 진단 기록을 붙여 CI에서 관찰한다. 사용자 결정(2026-11-24): "WebKit은 편차로 기록해". 조사(2026-11-25, CR-085): 멈춘 것이 아니라 늦었다. trace 마지막 스냅숏(18.02초)에 `.docs-preview` 7개가 있고 17.55초 프레임은 아직 대체 화면이다. 청크 도착 약 5.3초 뒤에 그려졌다. 로컬 WebKit 첫 로드 780회(CPU 부하 포함)는 0.4 ~ 0.9초, 멈춤 0회. 수정: 각 시험 페이지의 첫 라우트 대기를 15초로 | NFR-005, FR-DX-006 AC-4, JOB-CI-007, W-020 | CR-085 | closed |
 | DEV-069 | 2026-11-24 | 구현 결함 | **패키지 디렉터리를 바꾼 PR이 changeset 없이 병합돼 main의 Release 실행이 실패했다.** PR #111(CR-082)이 `packages/react/src`에 내부 함수와 그 시험을 더했다. 발행 dist는 바이트 단위로 같아 changeset을 두지 않았다. 그런데 release.yml version 잡의 "마지막 릴리스 이후 변경에 changeset이 있다" 검사(`changeset status --since <마지막 태그>`)는 dist가 아니라 패키지 디렉터리의 파일 변경을 본다. 그래서 병합 커밋 `8c74e7d`의 Release run 165가 "Some packages have been changed but no changesets were found"로 실패했다. PR CI는 이 검사를 돌리지 않아 병합 전에 드러나지 않았다. 로컬 재현: #111 head `66170ef`에서 `changeset status --since 72a7a57`이 종료 코드 1이다. 수정: ① react `patch` changeset(내부 변경이고 설치되는 코드는 같다고 적는다) ② CI verify가 PR에서 같은 검사를 기준 브랜치에 대해 돌린다(`fetch-depth: 0`, 봇의 version PR은 건너뜀). 확인: PR #112에서 새 검사가 react patch를 보고 통과했고, 병합 `0c77df2`의 Release run 166이 통과해 Version packages PR #113(react 0.21.1)을 열었다 | FR-DX-005, JOB-REL-001, WP-043 | CR-082 | closed |
@@ -1025,6 +1025,7 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | 기준 | main `ef3b9bd` |
 | 변경 | `.github/workflows/release.yml` publish 잡 `node-version: 22.24.0`(처음 22.22.3), 주석에 OIDC 최소 조건과 올린 까닭 |
 | 검증 (로컬) | actionlint 통과. npm 11.18.0 `engines`(`^20.17.0 \|\| >=22.9.0`)가 22.24.0을 포함한다. Node 22.24.0에서 `pnpm build`·`check:api` 통과 |
+| CI | PR #128 CI 6잡 통과(22.24.0 커밋 `a3e4818`). 병합 `72d9cd7` 뒤 main CI #376, Release #181(version), Deploy Docs #129 통과 |
 | 남은 확인 | 다음 0.x 발행의 publish 잡(PR CI는 이 잡을 돌리지 않는다) |
 
 ### CR-093 보안 권고 정리: ws, minimatch (2026-12-15)
@@ -1035,6 +1036,7 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | 기준 | main `72d9cd7` |
 | 변경 | `pnpm.overrides`: `ws@>=7.0.0 <7.5.14` → 7.5.15, `ws@>=8.0.0 <8.23.0` → 8.23.2 추가, `minimatch@>=7.0.0 <11.0.1` → 11.0.9를 `minimatch@>=7.0.0 <11.0.10` → 11.0.13으로 |
 | 검증 (로컬) | `pnpm audit --audit-level low` 0건. build, typecheck, test 968, test:a11y 422(1 skip), lighthouse(LCP p75 1548ms, `ws` 경로), lint, size, `changeset status` 통과. 발행 `dist` 83개 파일 sha256 동일 |
+| CI · 종료 | PR #129 CI 6잡 통과. 병합 `5be51a7` 뒤 main CI #379, Release #182, Deploy Docs #130 통과. CR-093 closed |
 
 ### CR-094 Lightning CSS 소비자의 `:dir()` 안내와 Vite 8 소비자 (2026-12-15)
 
@@ -1045,4 +1047,5 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | 변경 | `packages/css/README.md` Lightning CSS 절과 `consumer-fixture: vite8` 블록, `scripts/check-consumer.mjs`(`readmeFixture`, `rtlMirroring`, vite8 소비자, 소비자별 포트·Vite 버전 표), `.changeset/css-readme-lightningcss-dir.md`(css patch) |
 | 검증 (로컬, Node 20.20.2) | 빌드 뒤 `pnpm check:consumer`: vite18·vite19·next19·vite8 모두 설치·typecheck·빌드·브라우저 통과, `rtlMirroring` 넷 다 ltr `9px`·rtl `-9px`. Next 16.3.1 빌드도 `:dir()`을 유지한다 |
 | 대조 (로컬) | README 블록에서 `exclude`를 지운 채 vite8만 다시 돌리면 `:dir(rtl) must mirror the switch thumb (ltr 9px, rtl 9px)`로 실패한다. 검사가 회귀를 잡는다 |
+| CI · 종료 | PR #130 CI 6잡 통과, consumers 잡 Node v20.20.2에서 네 소비자 통과. 병합 `fc41dab` 뒤 main CI #382, Release #183, Deploy Docs #131 통과. CR-094·DEV-072 closed |
 
