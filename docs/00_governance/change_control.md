@@ -110,7 +110,7 @@
 | CR-089 | 2026-11-27 | correction | 사용자 지시 (2026-11-25): "권장 순서대로 진행해"(개선 점검 4순위, 개발 도구 메이저) | **개발 도구를 최신 메이저로 올린다. 도구마다 PR 하나로 하고, 각 PR은 발행 산출물(`dist`)이 바뀌지 않음을 보인다.** 첫 PR은 eslint 10(@eslint/js 10, globals 17, typescript-eslint 8.74). 이어서 vite 8·@vitejs/plugin-react 6, vitest 5, tsup 9, TypeScript 7, Playwright 1.65, changesets 3, size-limit 14, jsdom 31, @types/node | NFR-002, NFR-005, ADR-009 | 보안 아키텍처 §3.2, 원장 v0.85(CR-089 절), `package.json`, `pnpm-lock.yaml` | open |
 | CR-090 | 2026-12-01 | correction | 사용자 지시 (2026-11-25): "권장 순서대로 진행해"의 개발 도구 갱신 중 발견. 릴리스 audit 게이트(NFR-002) 유지 | **새로 공개된 보안 권고 4건을 정리해 `pnpm audit --audit-level high`를 0건으로 되돌린다.** `cross-spawn` 7.0.6(critical, GHSA-ghv9-86vm-4v8m, `@changesets/cli` 2.31.0 경로)은 overrides로 7.1.2, 문서 사이트 `react-router` 7.18.2(high GHSA-2rq8-3rm6-2w8f·GHSA-qhgm-jj2j-75wj, moderate GHSA-mjj8-rxh9-q8f5)는 `react-router-dom` ^7.18.7과 override 7.18.7 | NFR-002, JOB-REL-001 | 보안 아키텍처 §3.2, 원장 v0.88(CR-090 절), `package.json` overrides, `apps/docs/package.json`, `pnpm-lock.yaml` | closed |
 | CR-091 | 2026-12-01 | correction | DEV-073 (Deploy Docs run 126 실패, 2026-12-01). 배포 잡 신뢰성 | **Pages artifact가 run의 artifact 목록에 보일 때까지 기다린 뒤 배포한다.** `deploy-pages`가 업로드 약 0.5초 뒤 목록을 한 번 조회해 `github-pages`를 찾지 못하는 실패가 v4(run 114·118·120)와 v5(run 126)에서 되풀이됐다. 재실행은 artifact가 중복돼 다시 실패한다 | DEV-073, JOB-BUILD-004, FR-DOC-001 | 비동기 작업 v0.19(§2 머리말), 원장 v0.88(DEV-073, CR-091 절), `.github/workflows/deploy-docs.yml` | closed |
-| CR-092 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): "release.yml publish job의 Node 고정 버전을 22.14.0에서 22.22.x로 올려 주세요. 이 변경만 담은 작은 PR로 먼저 올리고, 다음 0.x 발행에서 확인되면 그때 tsup 9, jsdom 31, size-limit 14 업그레이드를 진행" | **publish 잡의 Node 고정을 22.14.0 → 22.22.3으로 올린다.** 이 잡은 `pnpm build`를 돌리는데, CR-089의 남은 도구 중 tsup 9(`^22.18.0`), jsdom 31(`^22.22.2`), size-limit 14(`^22.19.0`)가 22.14.0을 지원하지 않는다. OIDC 최소 조건(Node 22.14.0/npm 11.5.1, CR-022)은 그대로 충족한다 | JOB-REL-001, NFR-002 | 인프라 운영 v0.14(§4), 원장 v0.90(CR-092 절), `.github/workflows/release.yml` | open |
+| CR-092 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): "release.yml publish job의 Node 고정 버전을 22.14.0에서 22.22.x로 올려 주세요. 이 변경만 담은 작은 PR로 먼저 올리고, 다음 0.x 발행에서 확인되면 그때 tsup 9, jsdom 31, size-limit 14 업그레이드를 진행" | **publish 잡의 Node 고정을 22.14.0 → 22.24.0으로 올린다.** 이 잡은 `pnpm build`를 돌리는데, CR-089의 남은 도구 중 tsup 9(`^22.18.0`), jsdom 31(`^22.22.2`), size-limit 14(`^22.19.0`)가 22.14.0을 지원하지 않는다. OIDC 최소 조건(Node 22.14.0/npm 11.5.1, CR-022)은 그대로 충족한다 | JOB-REL-001, NFR-002 | 인프라 운영 v0.14(§4), 원장 v0.90(CR-092 절), `.github/workflows/release.yml` | open |
 
 유형: `scope`(범위 변경), `design`(설계 변경), `implementation`(구현 편차 DEV-### 처리), `correction`(문서 오류 수정)
 
@@ -1152,15 +1152,15 @@ CR-041 구현 cascade와 로컬 검증은 2026-09-14에 종료했다. 사용자�
 | 검증 (로컬) | actionlint 통과. 같은 조회를 run 126에 보내 `total_count` 1을 확인했다 |
 | CI · 종료 | PR #126 CI 6잡 통과. 병합 `1290010` 뒤 Deploy Docs #127 통과: 대기 단계가 "github-pages listed after 2 check(s)"를 남겼다(업로드 직후 첫 조회에는 없고 2초 뒤 조회에 있었다). 이어 `deploy-pages`가 "Found 2 artifact(s)"로 배포했다. 목록 지연이라는 원인 판단을 이 로그가 직접 뒷받침한다. main CI #369, Release #179 통과. closed |
 
-## CR-092 publish 잡 Node 고정 22.22.3 (2026-12-15)
+## CR-092 publish 잡 Node 고정 22.24.0 (2026-12-15)
 
 | 항목 | 기록 |
 | --- | --- |
 | 유형 / 상태 | correction / open |
 | 근거 | CR-089의 남은 도구를 조사하니 tsup 9(`engines.node` `^22.18.0`), jsdom 31(`^22.22.2`), size-limit 14(`^22.19.0`)가 publish 잡의 Node 22.14.0을 지원하지 않는다. publish 잡은 `pnpm build`(react `prebuild`의 vitest·jsdom 포함)를 돈다 |
-| 결정 | 사용자 결정(2026-12-15): publish 잡의 Node만 올리는 작은 PR을 먼저 둔다. 다음 0.x 발행에서 확인되면 그때 세 도구를 올린다 |
-| 설계 | `release.yml` publish 잡 `node-version` 22.14.0 → 22.22.3(22.22.x 최신 패치, 2026-05-13). npm 11.18.0 고정은 그대로다(npm 11.18.0 `engines` `^20.17.0 \|\| >=22.9.0`). OIDC 최소 조건은 Node 22.14.0/npm 11.5.1로 변함없이 충족한다 |
-| 참고 | 22.22.3 뒤로 22.23.0(2026-06-17)부터 22.24.0(2026-12-07)까지 보안 릴리스가 다섯 번 있다(nodejs.org dist index의 `security: true`). 이 CR은 사용자가 정한 22.22.x를 따른다 |
+| 결정 | 사용자 결정(2026-12-15): publish 잡의 Node만 올리는 작은 PR을 먼저 둔다. 다음 0.x 발행에서 확인되면 그때 세 도구를 올린다. 처음 22.22.x(22.22.3)로 올린 PR #128에 대해, 그 뒤 보안 릴리스를 담도록 "22.24.0으로 바꾼 뒤 병합"(2026-12-15) |
+| 설계 | `release.yml` publish 잡 `node-version` 22.14.0 → 22.24.0(Node 22 최신, 2026-12-07, 보안 릴리스). npm 11.18.0 고정은 그대로다(npm 11.18.0 `engines` `^20.17.0 \|\| >=22.9.0`). OIDC 최소 조건은 Node 22.14.0/npm 11.5.1로 변함없이 충족한다 |
+| 참고 | 22.22.3(2026-05-13) 뒤로 22.23.0(2026-06-17)부터 22.24.0(2026-12-07)까지 보안 릴리스가 다섯 번 있다(nodejs.org dist index의 `security: true`). 22.24.0은 그 다섯 번을 모두 담는다 |
 | 경계 | 패키지·도구 버전 변경 없음. publish 잡은 실제 발행 때만 돌아 PR CI로 검증되지 않는다 |
 | 검증 (로컬) | 원장 CR-092 절 |
 | CI · 종료 | 다음 0.x 발행의 publish 잡 통과로 닫는다 |
