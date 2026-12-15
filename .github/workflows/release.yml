@@ -137,8 +137,10 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
-          # npm trusted publishing requires Node >=22.14.0 and npm >=11.5.1.
-          node-version: 22.14.0
+          # npm trusted publishing requires Node >=22.14.0 and npm >=11.5.1 (CR-022). The pin sits above that
+          # floor because this job runs `pnpm build`, and tsup 9, jsdom 31 and size-limit 14 need Node 22.18+,
+          # 22.22.2+ and 22.19+ (CR-092).
+          node-version: 22.24.0
           cache: pnpm
           registry-url: https://registry.npmjs.org
 
