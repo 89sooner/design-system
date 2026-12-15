@@ -1,6 +1,6 @@
 # Conductor Design System 구현 추적 원장
 
-> 상태: review | 버전: v0.90 | 갱신일: 2026-12-15
+> 상태: review | 버전: v0.91 | 갱신일: 2026-12-15
 
 ## 1. 목적과 갱신 규칙
 
@@ -1026,4 +1026,13 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | 변경 | `.github/workflows/release.yml` publish 잡 `node-version: 22.24.0`(처음 22.22.3), 주석에 OIDC 최소 조건과 올린 까닭 |
 | 검증 (로컬) | actionlint 통과. npm 11.18.0 `engines`(`^20.17.0 \|\| >=22.9.0`)가 22.24.0을 포함한다. Node 22.24.0에서 `pnpm build`·`check:api` 통과 |
 | 남은 확인 | 다음 0.x 발행의 publish 잡(PR CI는 이 잡을 돌리지 않는다) |
+
+### CR-093 보안 권고 정리: ws, minimatch (2026-12-15)
+
+| 범위 | 결과 |
+| --- | --- |
+| 지시 | 사용자 결정(2026-12-15): #128 다음 "ws 취약점 수정 PR" |
+| 기준 | main `72d9cd7` |
+| 변경 | `pnpm.overrides`: `ws@>=7.0.0 <7.5.14` → 7.5.15, `ws@>=8.0.0 <8.23.0` → 8.23.2 추가, `minimatch@>=7.0.0 <11.0.1` → 11.0.9를 `minimatch@>=7.0.0 <11.0.10` → 11.0.13으로 |
+| 검증 (로컬) | `pnpm audit --audit-level low` 0건. build, typecheck, test 968, test:a11y 422(1 skip), lighthouse(LCP p75 1548ms, `ws` 경로), lint, size, `changeset status` 통과. 발행 `dist` 83개 파일 sha256 동일 |
 
