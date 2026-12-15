@@ -111,6 +111,7 @@
 | CR-090 | 2026-12-01 | correction | 사용자 지시 (2026-11-25): "권장 순서대로 진행해"의 개발 도구 갱신 중 발견. 릴리스 audit 게이트(NFR-002) 유지 | **새로 공개된 보안 권고 4건을 정리해 `pnpm audit --audit-level high`를 0건으로 되돌린다.** `cross-spawn` 7.0.6(critical, GHSA-ghv9-86vm-4v8m, `@changesets/cli` 2.31.0 경로)은 overrides로 7.1.2, 문서 사이트 `react-router` 7.18.2(high GHSA-2rq8-3rm6-2w8f·GHSA-qhgm-jj2j-75wj, moderate GHSA-mjj8-rxh9-q8f5)는 `react-router-dom` ^7.18.7과 override 7.18.7 | NFR-002, JOB-REL-001 | 보안 아키텍처 §3.2, 원장 v0.88(CR-090 절), `package.json` overrides, `apps/docs/package.json`, `pnpm-lock.yaml` | closed |
 | CR-091 | 2026-12-01 | correction | DEV-073 (Deploy Docs run 126 실패, 2026-12-01). 배포 잡 신뢰성 | **Pages artifact가 run의 artifact 목록에 보일 때까지 기다린 뒤 배포한다.** `deploy-pages`가 업로드 약 0.5초 뒤 목록을 한 번 조회해 `github-pages`를 찾지 못하는 실패가 v4(run 114·118·120)와 v5(run 126)에서 되풀이됐다. 재실행은 artifact가 중복돼 다시 실패한다 | DEV-073, JOB-BUILD-004, FR-DOC-001 | 비동기 작업 v0.19(§2 머리말), 원장 v0.88(DEV-073, CR-091 절), `.github/workflows/deploy-docs.yml` | closed |
 | CR-092 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): "release.yml publish job의 Node 고정 버전을 22.14.0에서 22.22.x로 올려 주세요. 이 변경만 담은 작은 PR로 먼저 올리고, 다음 0.x 발행에서 확인되면 그때 tsup 9, jsdom 31, size-limit 14 업그레이드를 진행" | **publish 잡의 Node 고정을 22.14.0 → 22.24.0으로 올린다.** 이 잡은 `pnpm build`를 돌리는데, CR-089의 남은 도구 중 tsup 9(`^22.18.0`), jsdom 31(`^22.22.2`), size-limit 14(`^22.19.0`)가 22.14.0을 지원하지 않는다. OIDC 최소 조건(Node 22.14.0/npm 11.5.1, CR-022)은 그대로 충족한다 | JOB-REL-001, NFR-002 | 인프라 운영 v0.14(§4), 원장 v0.90(CR-092 절), `.github/workflows/release.yml` | open |
+| CR-093 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): #128 다음에 "ws 취약점 수정 PR". 릴리스 audit 게이트(NFR-002) 유지 | **새로 공개된 `ws` 권고(high 3)와 `minimatch` 권고(low 1)를 정리해 `pnpm audit`를 0건으로 되돌린다.** 다음 0.x 발행(CR-092 확인)이 audit 게이트에서 막히지 않게 한다 | NFR-002, JOB-REL-001 | 보안 아키텍처 §3.2, 원장 v0.91(CR-093 절), `package.json` overrides, `pnpm-lock.yaml` | open |
 
 유형: `scope`(범위 변경), `design`(설계 변경), `implementation`(구현 편차 DEV-### 처리), `correction`(문서 오류 수정)
 
@@ -1164,3 +1165,14 @@ CR-041 구현 cascade와 로컬 검증은 2026-09-14에 종료했다. 사용자�
 | 경계 | 패키지·도구 버전 변경 없음. publish 잡은 실제 발행 때만 돌아 PR CI로 검증되지 않는다 |
 | 검증 (로컬) | 원장 CR-092 절 |
 | CI · 종료 | 다음 0.x 발행의 publish 잡 통과로 닫는다 |
+
+## CR-093 보안 권고 정리: ws, minimatch (2026-12-15)
+
+| 항목 | 기록 |
+| --- | --- |
+| 유형 / 상태 | correction / open |
+| 근거 | 2026-12-15 CR-092 검증 중 `pnpm audit`가 새 권고를 보고했다. high 3건: `ws` GHSA-37g9-w4hg-h9qr(자동 pong 응답 무제한으로 메모리 고갈 DoS), `ws` >=8.0.0 <8.23.0(경로 lighthouse 13.5.0 > puppeteer-core 25.16.0 > ws 8.22.0, vitest 5.1.2 > jsdom 26.1.0 > ws 8.21.0)과 >=7.0.0 <7.5.14(lighthouse > ws 7.5.11). low 1건: `minimatch` >=11.0.6 <=11.0.9, GHSA-3924-r96c-gp9w(eslint 10 경로, 기존 override가 11.0.9로 고정). 모두 개발 도구이고 발행 패키지는 쓰지 않는다. 릴리스 audit 게이트(`--audit-level high`)가 실패한다 |
+| 설계 | `pnpm.overrides`: `ws@>=7.0.0 <7.5.14` → 7.5.15, `ws@>=8.0.0 <8.23.0` → 8.23.2를 더하고, `minimatch@>=7.0.0 <11.0.1` → 11.0.9를 `minimatch@>=7.0.0 <11.0.10` → 11.0.13으로 바꾼다 |
+| 경계 | 발행 패키지 변경 없음 |
+| 검증 (로컬) | 원장 CR-093 절 |
+| CI · 종료 | PR CI 통과로 닫는다 |

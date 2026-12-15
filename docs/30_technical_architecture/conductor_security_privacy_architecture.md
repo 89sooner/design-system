@@ -1,6 +1,6 @@
 # Conductor Design System 보안 및 개인정보 아키텍처
 
-> 상태: review | 버전: v0.15 | 갱신일: 2026-12-01
+> 상태: review | 버전: v0.16 | 갱신일: 2026-12-15
 
 ## 1. 범위 재정의: 이 제품은 공급망 보안 문제다
 
@@ -44,6 +44,8 @@ CR-086(2026-11-25): CR-044가 `pnpm.auditConfig.ignoreGhsas`로 제외하던 `br
 CR-089(2026-11-27): 개발 도구를 최신 메이저로 도구마다 하나씩 올린다. 각 갱신은 lockfile 변경이 그 도구의 트리에 머무는지, `pnpm audit --audit-level high`가 0건인지, 빌드 도구라면 발행 `dist`가 바뀌지 않는지를 확인한다. 첫 갱신은 eslint 10이다(원장 CR-089 절).
 
 CR-090(2026-12-01): 새로 공개된 권고 4건으로 audit가 critical 1·high 2·moderate 1을 보고했다. `cross-spawn` 7.0.6(`@changesets/cli` 경로, GHSA-ghv9-86vm-4v8m)은 overrides로 7.1.2, 문서 사이트 `react-router` 7.18.2(GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj, GHSA-mjj8-rxh9-q8f5)는 `react-router-dom` ^7.18.7과 override 7.18.7로 올려 다시 0건이다. 발행 패키지는 두 의존성을 쓰지 않는다.
+
+CR-093(2026-12-15): 새 권고로 audit가 high 3·low 1을 보고했다. `ws`(GHSA-37g9-w4hg-h9qr, lighthouse·puppeteer-core·jsdom 경로)는 overrides로 7.5.15·8.23.2, `minimatch`(GHSA-3924-r96c-gp9w, eslint 경로)는 기존 override를 11.0.13으로 올려 다시 0건이다. 모두 개발 도구다.
 
 ### 3.3 취약점 게이트
 
