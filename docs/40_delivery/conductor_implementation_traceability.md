@@ -1,6 +1,6 @@
 # Conductor Design System 구현 추적 원장
 
-> 상태: review | 버전: v0.93 | 갱신일: 2026-12-15
+> 상태: review | 버전: v0.94 | 갱신일: 2026-12-15
 
 ## 1. 목적과 갱신 규칙
 
@@ -996,7 +996,7 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | PR 1 · eslint 10 | eslint 10.15.0, @eslint/js 10.0.1, globals 17.14.0, typescript-eslint 8.74.0. 검사 파일 229개(9.39.4와 같음), 지적 0건, `pnpm audit --audit-level high` 0건. lockfile 변경은 eslint 계열 트리뿐이다 |
 | PR 2 · vite 8 | 문서 사이트 vite 6.4.6 → 8.4.0, @vitejs/plugin-react 4.7.0 → 6.3.0, lightningcss 1.33.0(devDependency). vitest 4.1.12도 같은 vite 8.4.0을 쓴다(peer `^6 \|\| ^7 \|\| ^8`). 발행 세 패키지 `dist` 83개 파일 sha256 동일. 문서 `dist` 파일 구성 동일, 1,457,382 → 1,450,178바이트. Lightning CSS가 `:dir(rtl)` 8개를 `:lang()` 목록으로 바꿔 RTL 미러링 시험이 WebKit에서 실패했다(DEV-072). `vite.config.ts`에 `css.lightningcss.exclude: Features.DirSelector`를 두어 `:dir()` 8개가 남고 시험이 통과한다. 남은 CSS 차이는 공백·`translate`→`translateX`·불필요한 `-moz-`/`-webkit-` 접두사 제거·같은 선언 규칙 병합(선택자 28개 동일)이고, `@layer` 첫 등장 순서는 세 파일 모두 같다. 로컬: typecheck, test 968, check:api, test:a11y 422(1 skip), size, lighthouse(LCP p75 1650ms), docs e2e 89, 교차 브라우저 WebKit 4/4, lint, audit 0 |
 | PR 3 · vitest 5 | vitest 4.1.12 → 5.1.2, @vitest/browser-playwright 4.1.12 → 5.1.2(루트·css 패키지). Vitest 5는 상위 디렉터리에서 설정 파일을 찾지 않아 react 패키지의 `prebuild`(`vitest run --project react …`)가 "No projects matched the filter"로 실패했다. react의 `prebuild`·`test` 스크립트에 css 패키지처럼 `--config ../../vitest.config.ts`를 붙였다. 다른 기본값 변경(`clearMocks` 기본 켬, await 없는 비동기 단언 실패, inline 프로젝트의 루트 설정 상속, `expect.poll` 시간 초과 실패)에 걸리는 시험은 없었다. 발행 `dist` 83개 파일 sha256 동일. css·react `package.json`이 바뀌어 내부 patch changeset(`internal-vitest-5`)을 둔다. 로컬: build, typecheck, test 968, check:api, test:a11y 422(1 skip), size, lint, check:changesets |
-| 남은 도구 | tsup 9, TypeScript 7(typescript-eslint 8.74 peer `<6.1.0` 먼저 확인), Playwright 1.65(`Dockerfile.visual`·기준 이미지), @changesets/cli 3, size-limit 14, jsdom 31, @types/node |
+| 남은 도구 | tsup 9, TypeScript 7(typescript-eslint 8.74 peer `<6.1.0` 먼저 확인), Playwright 1.65(`Dockerfile.visual`·기준 이미지), @changesets/cli 3, size-limit 14, jsdom 31, @types/node. 사용자 결정(2026-12-15): tsup 9·jsdom 31·size-limit 14는 1.0 뒤(CR-092가 1.0 발행에서 확인된 뒤) |
 
 ### CR-090 보안 권고 정리: cross-spawn, react-router (2026-12-01)
 
@@ -1026,7 +1026,7 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | 변경 | `.github/workflows/release.yml` publish 잡 `node-version: 22.24.0`(처음 22.22.3), 주석에 OIDC 최소 조건과 올린 까닭 |
 | 검증 (로컬) | actionlint 통과. npm 11.18.0 `engines`(`^20.17.0 \|\| >=22.9.0`)가 22.24.0을 포함한다. Node 22.24.0에서 `pnpm build`·`check:api` 통과 |
 | CI | PR #128 CI 6잡 통과(22.24.0 커밋 `a3e4818`). 병합 `72d9cd7` 뒤 main CI #376, Release #181(version), Deploy Docs #129 통과 |
-| 남은 확인 | 다음 0.x 발행의 publish 잡(PR CI는 이 잡을 돌리지 않는다) |
+| 남은 확인 | 1.0 발행의 publish 잡(PR CI는 이 잡을 돌리지 않는다). 사용자 결정(2026-12-15): 1.0 전에 0.21.1을 따로 발행하지 않는다 |
 
 ### CR-093 보안 권고 정리: ws, minimatch (2026-12-15)
 

@@ -1130,6 +1130,7 @@ CR-041 구현 cascade와 로컬 검증은 2026-09-14에 종료했다. 사용자�
 | PR 2 · vite 8 | 문서 사이트 vite 8.4.0, @vitejs/plugin-react 6.3.0. 발행 `dist` 동일. Lightning CSS가 `:dir(rtl)`을 `:lang()` 목록으로 낮춰 RTL 미러링이 깨져(DEV-072) 문서 사이트 `vite.config.ts`에서 `Features.DirSelector`를 제외한다. 소비자 영향은 DEV-072에서 사용자 결정을 기다린다 |
 | PR 3 · vitest 5 | vitest·@vitest/browser-playwright 5.1.2. Vitest 5가 상위 디렉터리 설정 탐색을 없애 react 패키지 시험 스크립트에 `--config ../../vitest.config.ts`를 붙인다. 발행 `dist` 동일, 내부 patch changeset |
 | PR 1 · eslint 10 | eslint 9.39.4 → 10.15.0, @eslint/js 9.39.4 → 10.0.1, globals 15.15.0 → 17.14.0, typescript-eslint 8.73.0 → 8.74.0(eslint 10 peer 지원). 설정 파일 변경 없음. 검사 대상 229개 파일이 9와 같고 지적 0건. `pnpm audit --audit-level high` 0건. lockfile 변경은 eslint 계열 트리뿐이다 |
+| 보류 (2026-12-15) | 사용자 결정: tsup 9·jsdom 31·size-limit 14는 1.0 뒤로 미룬다(CR-092가 1.0 발행에서 확인된 뒤). 나머지 후보(TypeScript 7, Playwright 1.65, @changesets/cli 3, @types/node)는 이 결정에 들지 않아 그대로 남는다 |
 | CI · 종료 | 마지막 도구 PR의 CI 통과로 닫는다 |
 
 ## CR-090 보안 권고 정리: cross-spawn, react-router (2026-12-01)
@@ -1161,11 +1162,12 @@ CR-041 구현 cascade와 로컬 검증은 2026-09-14에 종료했다. 사용자�
 | 유형 / 상태 | correction / open |
 | 근거 | CR-089의 남은 도구를 조사하니 tsup 9(`engines.node` `^22.18.0`), jsdom 31(`^22.22.2`), size-limit 14(`^22.19.0`)가 publish 잡의 Node 22.14.0을 지원하지 않는다. publish 잡은 `pnpm build`(react `prebuild`의 vitest·jsdom 포함)를 돈다 |
 | 결정 | 사용자 결정(2026-12-15): publish 잡의 Node만 올리는 작은 PR을 먼저 둔다. 다음 0.x 발행에서 확인되면 그때 세 도구를 올린다. 처음 22.22.x(22.22.3)로 올린 PR #128에 대해, 그 뒤 보안 릴리스를 담도록 "22.24.0으로 바꾼 뒤 병합"(2026-12-15) |
+| 결정 변경 (2026-12-15) | 사용자 결정: 1.0 전에 0.21.1을 따로 발행하지 않는다(Version packages #113은 2026-11-24 결정대로 1.0까지 연다). CR-092는 1.0 발행의 publish 잡에서 처음 확인한다. 위 "다음 0.x 발행에서 확인"을 대신한다. tsup 9·jsdom 31·size-limit 14는 1.0 뒤로 미룬다. 1.0 발행은 따로 지시할 때만 한다 |
 | 설계 | `release.yml` publish 잡 `node-version` 22.14.0 → 22.24.0(Node 22 최신, 2026-12-07, 보안 릴리스). npm 11.18.0 고정은 그대로다(npm 11.18.0 `engines` `^20.17.0 \|\| >=22.9.0`). OIDC 최소 조건은 Node 22.14.0/npm 11.5.1로 변함없이 충족한다 |
 | 참고 | 22.22.3(2026-05-13) 뒤로 22.23.0(2026-06-17)부터 22.24.0(2026-12-07)까지 보안 릴리스가 다섯 번 있다(nodejs.org dist index의 `security: true`). 22.24.0은 그 다섯 번을 모두 담는다 |
 | 경계 | 패키지·도구 버전 변경 없음. publish 잡은 실제 발행 때만 돌아 PR CI로 검증되지 않는다 |
 | 검증 (로컬) | 원장 CR-092 절 |
-| CI · 종료 | 다음 0.x 발행의 publish 잡 통과로 닫는다 |
+| CI · 종료 | 1.0 발행의 publish 잡 통과로 닫는다(결정 변경 2026-12-15) |
 
 ## CR-093 보안 권고 정리: ws, minimatch (2026-12-15)
 
