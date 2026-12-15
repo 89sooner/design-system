@@ -1,6 +1,6 @@
 # Conductor Design System 구현 추적 원장
 
-> 상태: review | 버전: v0.89 | 갱신일: 2026-12-01
+> 상태: review | 버전: v0.90 | 갱신일: 2026-12-15
 
 ## 1. 목적과 갱신 규칙
 
@@ -1016,3 +1016,14 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | 변경 | `deploy-docs.yml`: 업로드 뒤 `actions/runs/{run_id}/artifacts?name=github-pages`를 2초 간격 최대 30회 확인하는 단계, 잡 권한 `actions: read` |
 | 검증 (로컬) | actionlint 통과, run 126에 같은 조회 `total_count` 1 |
 | CI · 종료 | Deploy Docs #127 통과: 대기 단계 "github-pages listed after 2 check(s)", 이어 `deploy-pages` "Found 2 artifact(s)". DEV-073·CR-091 closed |
+
+### CR-092 publish 잡 Node 고정 22.22.3 (2026-12-15)
+
+| 범위 | 결과 |
+| --- | --- |
+| 지시 | 사용자 결정(2026-12-15): publish 잡 Node 22.14.0 → 22.22.x, 이 변경만 담은 PR을 먼저. 다음 0.x 발행에서 확인되면 tsup 9·jsdom 31·size-limit 14 |
+| 기준 | main `ef3b9bd` |
+| 변경 | `.github/workflows/release.yml` publish 잡 `node-version: 22.22.3`, 주석에 OIDC 최소 조건과 올린 까닭 |
+| 검증 (로컬) | actionlint 통과. npm 11.18.0 `engines`(`^20.17.0 \|\| >=22.9.0`)가 22.22.3을 포함한다 |
+| 남은 확인 | 다음 0.x 발행의 publish 잡(PR CI는 이 잡을 돌리지 않는다) |
+
