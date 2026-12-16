@@ -113,7 +113,7 @@
 | CR-092 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): "release.yml publish job의 Node 고정 버전을 22.14.0에서 22.22.x로 올려 주세요. 이 변경만 담은 작은 PR로 먼저 올리고, 다음 0.x 발행에서 확인되면 그때 tsup 9, jsdom 31, size-limit 14 업그레이드를 진행" | **publish 잡의 Node 고정을 22.14.0 → 22.24.0으로 올린다.** 이 잡은 `pnpm build`를 돌리는데, CR-089의 남은 도구 중 tsup 9(`^22.18.0`), jsdom 31(`^22.22.2`), size-limit 14(`^22.19.0`)가 22.14.0을 지원하지 않는다. OIDC 최소 조건(Node 22.14.0/npm 11.5.1, CR-022)은 그대로 충족한다 | JOB-REL-001, NFR-002 | 인프라 운영 v0.14(§4), 원장 v0.90(CR-092 절), `.github/workflows/release.yml` | open |
 | CR-093 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): #128 다음에 "ws 취약점 수정 PR". 릴리스 audit 게이트(NFR-002) 유지 | **새로 공개된 `ws` 권고(high 3)와 `minimatch` 권고(low 1)를 정리해 `pnpm audit`를 0건으로 되돌린다.** 다음 0.x 발행(CR-092 확인)이 audit 게이트에서 막히지 않게 한다 | NFR-002, JOB-REL-001 | 보안 아키텍처 §3.2, 원장 v0.91(CR-093 절), `package.json` overrides, `pnpm-lock.yaml` | closed |
 | CR-094 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): DEV-072에 "두 가지 모두 진행해 주세요. css README에 소비자 안내를 넣고, 소비자 매트릭스(JOB-CI-006)에 Vite 8 소비자를 추가해 주세요. Vite 8 fixture에는 README에 적은 설정을 그대로 써서, 안내 내용이 맞는지 CI가 확인하게 해 주세요" | **Lightning CSS가 `:dir()`을 낮추는 소비자 빌드를 안내하고, 그 안내를 CI로 확인한다.** css README에 `Features.DirSelector` 제외 설정을 두고, JOB-CI-006에 그 코드 블록을 그대로 쓰는 Vite 8 소비자와 모든 소비자의 `dir="rtl"` 미러링 검사를 더한다 | DEV-072, FR-CSS-006, NFR-005, JOB-CI-006 | 비동기 작업 v0.20(§2.8b), 검증 계획 v0.32, 원장 v0.92(DEV-072, CR-094 절), `packages/css/README.md`, `scripts/check-consumer.mjs`, `.changeset/css-readme-lightningcss-dir.md` | closed |
-| CR-095 | 2026-12-16 | correction | 사용자 지시 (2026-12-16): "권장 순서대로 진행"(개선 점검 1순위, semver 권고) | **새로 공개된 `semver` 권고(moderate 1)를 정리해 `pnpm audit`를 0건으로 되돌린다.** overrides `semver@>=7.0.0 <7.8.6` → 7.8.6 | NFR-002 | 보안 아키텍처 §3.2, 원장 v0.95(CR-095 절), `package.json` overrides, `pnpm-lock.yaml` | open |
+| CR-095 | 2026-12-16 | correction | 사용자 지시 (2026-12-16): "권장 순서대로 진행"(개선 점검 1순위, semver 권고) | **새로 공개된 `semver` 권고(moderate 1)를 정리해 `pnpm audit`를 0건으로 되돌린다.** overrides `semver@>=7.0.0 <7.8.6` → 7.8.6 | NFR-002 | 보안 아키텍처 §3.2, 원장 v0.95(CR-095 절), `package.json` overrides, `pnpm-lock.yaml` | closed |
 
 유형: `scope`(범위 변경), `design`(설계 변경), `implementation`(구현 편차 DEV-### 처리), `correction`(문서 오류 수정)
 
@@ -1131,6 +1131,7 @@ CR-041 구현 cascade와 로컬 검증은 2026-09-14에 종료했다. 사용자�
 | PR 2 · vite 8 | 문서 사이트 vite 8.4.0, @vitejs/plugin-react 6.3.0. 발행 `dist` 동일. Lightning CSS가 `:dir(rtl)`을 `:lang()` 목록으로 낮춰 RTL 미러링이 깨져(DEV-072) 문서 사이트 `vite.config.ts`에서 `Features.DirSelector`를 제외한다. 소비자 영향은 DEV-072에서 사용자 결정을 기다린다 |
 | PR 3 · vitest 5 | vitest·@vitest/browser-playwright 5.1.2. Vitest 5가 상위 디렉터리 설정 탐색을 없애 react 패키지 시험 스크립트에 `--config ../../vitest.config.ts`를 붙인다. 발행 `dist` 동일, 내부 patch changeset |
 | PR 1 · eslint 10 | eslint 9.39.4 → 10.15.0, @eslint/js 9.39.4 → 10.0.1, globals 15.15.0 → 17.14.0, typescript-eslint 8.73.0 → 8.74.0(eslint 10 peer 지원). 설정 파일 변경 없음. 검사 대상 229개 파일이 9와 같고 지적 0건. `pnpm audit --audit-level high` 0건. lockfile 변경은 eslint 계열 트리뿐이다 |
+| PR 4 · 개발 도구 patch·minor (2026-12-16) | 개선 점검(2026-12-16) 2순위. eslint 10.17.0, typescript-eslint 8.76.0, globals 17.15.0, lighthouse 13.8.0, @microsoft/api-extractor 7.61.0(범위 `7` 그대로), 문서 사이트 vite 8.4.4·@vitejs/plugin-react 6.3.1, @testing-library/react 16.3.3(lockfile만, 패키지 `package.json` 변경 없음). 발행 `dist` 동일. axe-core·Playwright·css 빌드에 닿는 도구(lightningcss, browserslist, postcss)는 결과가 바뀔 수 있어 1.0 뒤로 둔다 |
 | 보류 (2026-12-15) | 사용자 결정: tsup 9·jsdom 31·size-limit 14는 1.0 뒤로 미룬다(CR-092가 1.0 발행에서 확인된 뒤). 나머지 후보(TypeScript 7, Playwright 1.65, @changesets/cli 3, @types/node)는 이 결정에 들지 않아 그대로 남는다 |
 | CI · 종료 | 마지막 도구 PR의 CI 통과로 닫는다 |
 
@@ -1197,9 +1198,9 @@ CR-041 구현 cascade와 로컬 검증은 2026-09-14에 종료했다. 사용자�
 
 | 항목 | 기록 |
 | --- | --- |
-| 유형 / 상태 | correction / open |
+| 유형 / 상태 | correction / closed |
 | 근거 | 2026-12-16 점검에서 `pnpm audit`가 moderate 1건을 보고했다: `semver` >=7.0.0 <7.8.6, GHSA-rfgr-cjwv-66j6(범위 파싱 ReDoS). 경로는 `@changesets/cli` 2.31.0(apply-release-plan, config, get-dependents-graph)과 `@microsoft/api-extractor` 등 개발 도구이고, 발행 패키지는 쓰지 않는다. 릴리스 audit 게이트(`--audit-level high`)는 막지 않지만 low 이상 0건 상태를 유지한다 |
 | 설계 | `pnpm.overrides`에 `semver@>=7.0.0 <7.8.6` → 7.8.6(같은 7.x patch, `engines` `>=10`)을 더한다. 7.7.4·7.8.5 경로가 모두 7.8.6이 된다 |
 | 경계 | 발행 패키지 변경 없음. 1.0 실사용 기간에 영향 없다 |
 | 검증 (로컬) | 원장 CR-095 절 |
-| CI · 종료 | PR CI 통과로 닫는다 |
+| CI · 종료 | PR #133 CI 6잡 통과. 병합 `131784d` 뒤 main CI #391, Release #186, Deploy Docs #134 통과. closed |
