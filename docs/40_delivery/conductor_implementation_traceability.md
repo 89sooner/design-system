@@ -1,6 +1,6 @@
 # Conductor Design System 구현 추적 원장
 
-> 상태: review | 버전: v0.96 | 갱신일: 2026-12-16
+> 상태: review | 버전: v0.97 | 갱신일: 2026-12-16
 
 ## 1. 목적과 갱신 규칙
 
@@ -1059,4 +1059,13 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | 변경 | `pnpm.overrides`: `semver@>=7.0.0 <7.8.6` → 7.8.6 |
 | CI · 종료 | PR #133 CI 6잡 통과. 병합 `131784d` 뒤 main CI #391, Release #186, Deploy Docs #134 통과. CR-095 closed |
 | 검증 (로컬) | `pnpm audit --audit-level low` 0건, `semver`는 모두 7.8.6. build, check:api(api-extractor 경로), test 968, `changeset status`·check:changesets(changesets 경로), lint, size 통과. 발행 `dist` 83개 파일 sha256 동일 |
+
+### CR-096 RadioGroup 키보드 시험 경쟁 상태 (2026-12-16)
+
+| 범위 | 결과 |
+| --- | --- |
+| 계기 | main CI #394(`2b7e1db`) verify(node 24): `RadioGroup has a complete keyboard path` 실패(`expected '30' to contain '90'`). 같은 run의 나머지 5잡과 Release #187, Deploy Docs #135는 통과 |
+| 기준 | main `2b7e1db` |
+| 변경 | `a11y-scenarios.tsx`: 단계 타입에 `release?`, RadioGroup 단계 `{ArrowDown>}`·`{/ArrowDown}`. `a11y.browser.test.tsx`: 확인 뒤 `finally`에서 `release` 전송. `.changeset/internal-a11y-radio-test.md`(react patch, 발행 코드 동일) |
+| 검증 (로컬) | 원래 시험 부하 15회 모두 통과(재현 실패). 0ms 타이머를 50ms로 늦춘 임시 시험에서 원래 단계는 CI와 같은 오류로 실패, 새 단계는 통과. 수정 뒤 test:a11y 422(1 skip) 통과, RadioGroup 시험 부하 10/10, lint, typecheck |
 

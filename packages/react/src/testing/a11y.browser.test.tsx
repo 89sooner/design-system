@@ -142,12 +142,17 @@ for (const scenario of keyboardScenarios) {
         for (let attempt = 0; attempt < 40 && document.activeElement !== control; attempt++) await userEvent.tab();
         expect(document.activeElement).toBe(control);
         await userEvent.keyboard(step.keys);
-        await waitFor(() => {
-          const result = scope?.querySelector(step.check) ?? document.querySelector(step.check);
-          expect(result).not.toBeNull();
-          if (step.attribute) expect(result?.getAttribute(step.attribute)).toBe(step.expected);
-          else expect(result?.textContent).toContain(step.expected);
-        });
+        try {
+          await waitFor(() => {
+            const result = scope?.querySelector(step.check) ?? document.querySelector(step.check);
+            expect(result).not.toBeNull();
+            if (step.attribute) expect(result?.getAttribute(step.attribute)).toBe(step.expected);
+            else expect(result?.textContent).toContain(step.expected);
+          });
+        } finally {
+          // A step that holds a key (`{Key>}`) releases it even when the check fails, so no key stays down.
+          if (step.release) await userEvent.keyboard(step.release);
+        }
       }
       return;
     }
