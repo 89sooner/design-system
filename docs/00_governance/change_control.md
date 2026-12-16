@@ -114,6 +114,7 @@
 | CR-093 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): #128 다음에 "ws 취약점 수정 PR". 릴리스 audit 게이트(NFR-002) 유지 | **새로 공개된 `ws` 권고(high 3)와 `minimatch` 권고(low 1)를 정리해 `pnpm audit`를 0건으로 되돌린다.** 다음 0.x 발행(CR-092 확인)이 audit 게이트에서 막히지 않게 한다 | NFR-002, JOB-REL-001 | 보안 아키텍처 §3.2, 원장 v0.91(CR-093 절), `package.json` overrides, `pnpm-lock.yaml` | closed |
 | CR-094 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): DEV-072에 "두 가지 모두 진행해 주세요. css README에 소비자 안내를 넣고, 소비자 매트릭스(JOB-CI-006)에 Vite 8 소비자를 추가해 주세요. Vite 8 fixture에는 README에 적은 설정을 그대로 써서, 안내 내용이 맞는지 CI가 확인하게 해 주세요" | **Lightning CSS가 `:dir()`을 낮추는 소비자 빌드를 안내하고, 그 안내를 CI로 확인한다.** css README에 `Features.DirSelector` 제외 설정을 두고, JOB-CI-006에 그 코드 블록을 그대로 쓰는 Vite 8 소비자와 모든 소비자의 `dir="rtl"` 미러링 검사를 더한다 | DEV-072, FR-CSS-006, NFR-005, JOB-CI-006 | 비동기 작업 v0.20(§2.8b), 검증 계획 v0.32, 원장 v0.92(DEV-072, CR-094 절), `packages/css/README.md`, `scripts/check-consumer.mjs`, `.changeset/css-readme-lightningcss-dir.md` | closed |
 | CR-095 | 2026-12-16 | correction | 사용자 지시 (2026-12-16): "권장 순서대로 진행"(개선 점검 1순위, semver 권고) | **새로 공개된 `semver` 권고(moderate 1)를 정리해 `pnpm audit`를 0건으로 되돌린다.** overrides `semver@>=7.0.0 <7.8.6` → 7.8.6 | NFR-002 | 보안 아키텍처 §3.2, 원장 v0.95(CR-095 절), `package.json` overrides, `pnpm-lock.yaml` | closed |
+| CR-096 | 2026-12-16 | correction | main CI #394(`2b7e1db`) verify(node 24) 실패 | **RadioGroup 키보드 접근성 시험의 경쟁 상태를 없앤다.** Radix는 화살표 keydown 뒤 `setTimeout`으로 포커스를 옮기고, 포커스가 들어올 때 화살표 키가 아직 눌려 있어야 radio를 선택한다. 시험이 키를 누르자마자 떼면 keyup이 먼저 와 선택이 일어나지 않을 수 있다. 시험 단계가 값이 바뀔 때까지 ArrowDown을 누른 채로 두고 그 뒤에 뗀다 | FR-A11Y-002, JOB-CI-002 | 원장 v0.97(CR-096 절), `packages/react/src/testing/a11y-scenarios.tsx`, `packages/react/src/testing/a11y.browser.test.tsx`, `.changeset/internal-a11y-radio-test.md` | open |
 
 유형: `scope`(범위 변경), `design`(설계 변경), `implementation`(구현 편차 DEV-### 처리), `correction`(문서 오류 수정)
 
@@ -1204,3 +1205,15 @@ CR-041 구현 cascade와 로컬 검증은 2026-09-14에 종료했다. 사용자�
 | 경계 | 발행 패키지 변경 없음. 1.0 실사용 기간에 영향 없다 |
 | 검증 (로컬) | 원장 CR-095 절 |
 | CI · 종료 | PR #133 CI 6잡 통과. 병합 `131784d` 뒤 main CI #391, Release #186, Deploy Docs #134 통과. closed |
+
+## CR-096 RadioGroup 키보드 시험 경쟁 상태 (2026-12-16)
+
+| 항목 | 기록 |
+| --- | --- |
+| 유형 / 상태 | correction / open |
+| 근거 | main CI #394(`2b7e1db`, #134 병합)의 verify(node 24)에서 `FR-A11Y-002 AC-1, AC-2, AC-5: RadioGroup has a complete keyboard path`가 `expected '30' to contain '90'`로 실패했다. 같은 트리가 PR #134 CI(node 22·24)와 같은 run의 node 22에서는 통과했다. 원인(소스 확인): `@radix-ui/react-roving-focus`는 화살표 keydown 처리에서 `setTimeout(() => focusFirst(candidates))`로 포커스를 옮기고, `@radix-ui/react-radio-group`은 document keydown/keyup으로 화살표가 눌려 있는지 기록해 그 상태에서 포커스가 들어올 때만 radio를 클릭한다. 시험의 `userEvent.keyboard("{ArrowDown}")`가 keyup을 그 타이머보다 먼저 보내면 선택이 일어나지 않는다. 사람의 키 입력은 타이머보다 훨씬 길어 제품 결함이 아니다 |
+| 재현 (로컬) | 부하 4개와 함께 원래 시험 15회는 모두 통과해 그대로는 재현하지 못했다. 임시 시험에서 0ms 타이머를 50ms로 늦추자 원래 단계(누르고 바로 떼기)가 CI와 같은 `expected '30' to contain '90'`로 실패했고, 새 단계(누른 채 값 변화를 기다린 뒤 떼기)는 통과했다 |
+| 설계 | 키보드 시나리오 단계에 선택 필드 `release`를 더한다. RadioGroup 단계는 `keys: "{ArrowDown>}"`, `release: "{/ArrowDown}"`이다. 시험 harness는 확인(`waitFor`)이 끝난 뒤, 실패해도 `finally`에서 `release`를 보내 키가 눌린 채 남지 않게 한다 |
+| 경계 | 발행 코드 변경 없음. 시험 파일이 `packages/react` 안에 있어 react `patch` changeset을 둔다(DEV-069 규칙). 그 patch는 1.0까지 열어 둔 Version packages PR #113에 합쳐진다 |
+| 검증 (로컬) | 원장 CR-096 절 |
+| CI · 종료 | PR CI 통과로 닫는다 |

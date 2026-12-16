@@ -37,7 +37,7 @@ import {
 export type A11yState = "default" | "disabled" | "error" | "interactive" | "open";
 
 export type KeyboardPath =
-  | { readonly kind: "steps"; readonly steps: readonly { readonly target: string; readonly keys: string; readonly check: string; readonly attribute?: string; readonly expected: string }[] }
+  | { readonly kind: "steps"; readonly steps: readonly { readonly target: string; readonly keys: string; readonly check: string; readonly attribute?: string; readonly expected: string; readonly release?: string }[] }
   | { readonly kind: "static" }
   | { readonly kind: "focus" }
   | { readonly kind: "toggle" }
@@ -201,7 +201,10 @@ export const a11yScenarios: readonly A11yScenario[] = [
   { component: "AlertDialog", state: "default", keyboard: { kind: "overlay", role: "alertdialog" }, render: () => <AlertDialogFixture /> },
   { component: "AlertDialog", state: "open", axeSelector: '[role="alertdialog"]', render: () => <AlertDialogFixture open /> },
   // Radix moves the checked radio on arrow keys (roving focus); the output shows the new value.
-  { component: "RadioGroup", state: "default", keyboard: { kind: "steps", steps: [{ target: "[role=radio][aria-checked=true]", keys: "{ArrowDown}", check: "[data-choice]", expected: "90" }] }, render: () => <RadioFixture /> },
+  // Radix moves roving focus in a setTimeout after keydown and checks a radio only if an arrow key is still down
+  // when focus lands. Press-and-release can let keyup win that race on a loaded runner (CI #394, node 24), so the
+  // step holds ArrowDown until the choice changes and releases it afterwards (CR-096).
+  { component: "RadioGroup", state: "default", keyboard: { kind: "steps", steps: [{ target: "[role=radio][aria-checked=true]", keys: "{ArrowDown>}", release: "{/ArrowDown}", check: "[data-choice]", expected: "90" }] }, render: () => <RadioFixture /> },
   { component: "RadioGroup", state: "disabled", render: () => <RadioFixture disabled /> },
   { component: "RadioGroup", state: "error", render: () => <RadioFixture invalid /> },
   { component: "ToggleGroup", state: "default", keyboard: { kind: "steps", steps: [{ target: "[role=radio][data-state=on]", keys: "{ArrowRight}", check: "[data-view]", expected: "list" }, { target: "[role=radio][data-state=off]", keys: " ", check: "[data-view]", expected: "board" }] }, render: () => <ToggleFixture /> },
