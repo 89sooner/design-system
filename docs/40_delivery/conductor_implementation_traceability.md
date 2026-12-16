@@ -1,6 +1,6 @@
 # Conductor Design System 구현 추적 원장
 
-> 상태: review | 버전: v0.94 | 갱신일: 2026-12-15
+> 상태: review | 버전: v0.95 | 갱신일: 2026-12-16
 
 ## 1. 목적과 갱신 규칙
 
@@ -1048,4 +1048,13 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | 검증 (로컬, Node 20.20.2) | 빌드 뒤 `pnpm check:consumer`: vite18·vite19·next19·vite8 모두 설치·typecheck·빌드·브라우저 통과, `rtlMirroring` 넷 다 ltr `9px`·rtl `-9px`. Next 16.3.1 빌드도 `:dir()`을 유지한다 |
 | 대조 (로컬) | README 블록에서 `exclude`를 지운 채 vite8만 다시 돌리면 `:dir(rtl) must mirror the switch thumb (ltr 9px, rtl 9px)`로 실패한다. 검사가 회귀를 잡는다 |
 | CI · 종료 | PR #130 CI 6잡 통과, consumers 잡 Node v20.20.2에서 네 소비자 통과. 병합 `fc41dab` 뒤 main CI #382, Release #183, Deploy Docs #131 통과. CR-094·DEV-072 closed |
+
+### CR-095 보안 권고 정리: semver (2026-12-16)
+
+| 범위 | 결과 |
+| --- | --- |
+| 지시 | "권장 순서대로 진행" (개선 점검 1순위) |
+| 기준 | main `d4cdfe9` |
+| 변경 | `pnpm.overrides`: `semver@>=7.0.0 <7.8.6` → 7.8.6 |
+| 검증 (로컬) | `pnpm audit --audit-level low` 0건, `semver`는 모두 7.8.6. build, check:api(api-extractor 경로), test 968, `changeset status`·check:changesets(changesets 경로), lint, size 통과. 발행 `dist` 83개 파일 sha256 동일 |
 
