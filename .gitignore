@@ -7,6 +7,9 @@ coverage/
 .turbo/
 .omc/
 test-results/
+# Vitest 5 writes test artifacts (browser failure screenshots, attachments) to each
+# project's `.vitest/`. Two debug screenshots slipped into b592204 (CR-097).
+.vitest/
 size-report.json
 temp/
 dist-server/
