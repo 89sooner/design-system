@@ -1,6 +1,6 @@
 # Conductor Design System 구현 추적 원장
 
-> 상태: review | 버전: v0.97 | 갱신일: 2026-12-16
+> 상태: review | 버전: v0.98 | 갱신일: 2026-12-17
 
 ## 1. 목적과 갱신 규칙
 
@@ -1068,4 +1068,14 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | 기준 | main `2b7e1db` |
 | 변경 | `a11y-scenarios.tsx`: 단계 타입에 `release?`, RadioGroup 단계 `{ArrowDown>}`·`{/ArrowDown}`. `a11y.browser.test.tsx`: 확인 뒤 `finally`에서 `release` 전송. `.changeset/internal-a11y-radio-test.md`(react patch, 발행 코드 동일) |
 | 검증 (로컬) | 원래 시험 부하 15회 모두 통과(재현 실패). 0ms 타이머를 50ms로 늦춘 임시 시험에서 원래 단계는 CI와 같은 오류로 실패, 새 단계는 통과. 수정 뒤 test:a11y 422(1 skip) 통과, RadioGroup 시험 부하 10/10, lint, typecheck |
+| CI · 종료 | PR #135 CI 6잡 통과. 병합 `0bed6fe` 뒤 main CI #397, Release #188, Deploy Docs #136 통과(main 녹색 복귀). CR-096 closed |
+
+### CR-097 Vitest 산출물 정리와 `.vitest/` 무시 (2026-12-17)
+
+| 범위 | 결과 |
+| --- | --- |
+| 지시 | 사용자 지시(2026-12-17): CR-096 문서 정리 PR에서 `b592204`의 디버그 스크린숏 2장 삭제, `.gitignore` 필요 여부 확인, changeset은 저장소 규약대로 |
+| 기준 | main `0bed6fe` |
+| 변경 | `packages/react/.vitest/attachments/` PNG 2장 삭제. 루트 `.gitignore`에 `.vitest/`(Vitest 5 산출물 디렉터리 기본값). `.changeset/internal-remove-vitest-attachments.md`(react patch, 발행 파일 동일) |
+| 검증 (로컬) | `git check-ignore`가 `packages/react/.vitest/*`를 `.gitignore:12`로 무시. build 통과, `npm pack --dry-run`(react) 71개 파일에 `.vitest`·PNG 없음. check:changesets 6개 0건 위반, `changeset status --since origin/main` react patch, check:secrets 0건, lint 통과 |
 
