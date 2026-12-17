@@ -115,7 +115,8 @@
 | CR-094 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): DEV-072에 "두 가지 모두 진행해 주세요. css README에 소비자 안내를 넣고, 소비자 매트릭스(JOB-CI-006)에 Vite 8 소비자를 추가해 주세요. Vite 8 fixture에는 README에 적은 설정을 그대로 써서, 안내 내용이 맞는지 CI가 확인하게 해 주세요" | **Lightning CSS가 `:dir()`을 낮추는 소비자 빌드를 안내하고, 그 안내를 CI로 확인한다.** css README에 `Features.DirSelector` 제외 설정을 두고, JOB-CI-006에 그 코드 블록을 그대로 쓰는 Vite 8 소비자와 모든 소비자의 `dir="rtl"` 미러링 검사를 더한다 | DEV-072, FR-CSS-006, NFR-005, JOB-CI-006 | 비동기 작업 v0.20(§2.8b), 검증 계획 v0.32, 원장 v0.92(DEV-072, CR-094 절), `packages/css/README.md`, `scripts/check-consumer.mjs`, `.changeset/css-readme-lightningcss-dir.md` | closed |
 | CR-095 | 2026-12-16 | correction | 사용자 지시 (2026-12-16): "권장 순서대로 진행"(개선 점검 1순위, semver 권고) | **새로 공개된 `semver` 권고(moderate 1)를 정리해 `pnpm audit`를 0건으로 되돌린다.** overrides `semver@>=7.0.0 <7.8.6` → 7.8.6 | NFR-002 | 보안 아키텍처 §3.2, 원장 v0.95(CR-095 절), `package.json` overrides, `pnpm-lock.yaml` | closed |
 | CR-096 | 2026-12-16 | correction | main CI #394(`2b7e1db`) verify(node 24) 실패 | **RadioGroup 키보드 접근성 시험의 경쟁 상태를 없앤다.** Radix는 화살표 keydown 뒤 `setTimeout`으로 포커스를 옮기고, 포커스가 들어올 때 화살표 키가 아직 눌려 있어야 radio를 선택한다. 시험이 키를 누르자마자 떼면 keyup이 먼저 와 선택이 일어나지 않을 수 있다. 시험 단계가 값이 바뀔 때까지 ArrowDown을 누른 채로 두고 그 뒤에 뗀다 | FR-A11Y-002, JOB-CI-002 | 원장 v0.97(CR-096 절), `packages/react/src/testing/a11y-scenarios.tsx`, `packages/react/src/testing/a11y.browser.test.tsx`, `.changeset/internal-a11y-radio-test.md` | closed |
-| CR-097 | 2026-12-17 | correction | 사용자 지시 (2026-12-17): "CR-096을 닫는 문서 정리 PR"에서 #135 커밋 `b592204`가 실수로 넣은 디버그 스크린숏 2장 삭제, `.gitignore` 필요 여부 확인 | **Vitest 산출물이 저장소에 다시 들어오지 않게 한다.** `packages/react/.vitest/attachments/` 아래 PNG 2장(CR-096 임시 재현 시험의 실패 스크린숏)을 지우고, 루트 `.gitignore`에 `.vitest/`를 더한다 | NFR-005, FR-A11Y-002 | 원장 v0.98(CR-097 절), `.gitignore`, `.changeset/internal-remove-vitest-attachments.md` | open |
+| CR-097 | 2026-12-17 | correction | 사용자 지시 (2026-12-17): "CR-096을 닫는 문서 정리 PR"에서 #135 커밋 `b592204`가 실수로 넣은 디버그 스크린숏 2장 삭제, `.gitignore` 필요 여부 확인 | **Vitest 산출물이 저장소에 다시 들어오지 않게 한다.** `packages/react/.vitest/attachments/` 아래 PNG 2장(CR-096 임시 재현 시험의 실패 스크린숏)을 지우고, 루트 `.gitignore`에 `.vitest/`를 더한다 | NFR-005, FR-A11Y-002 | 원장 v0.98(CR-097 절), `.gitignore`, `.changeset/internal-remove-vitest-attachments.md` | closed |
+| CR-098 | 2026-12-17 | 소비자 검증 (기록) | 사용자 지시 (2026-12-17): "판정 기록 요청"(AC-5 관찰 기간 2026-11-19 ~ 12-17 종료) | **FR-DX-006 AC-5를 판정해 기록한다.** agent-ai-platform main의 Conductor 재정의를 다시 모아 원장 §5.2와 대조하고, 1.0 준비도 AC-5 행을 `충족`으로 바꾼다. 1.0 발행은 이 CR 밖이다 | FR-DX-006, WP-043 | 원장 v0.99(§5.2 판정, WP-043 행, CR-098 절), 릴리스 검증 계획 v0.34(1.0 준비도 AC-5 행), RTM v0.28(FR-DX-006 행) | open |
 
 유형: `scope`(범위 변경), `design`(설계 변경), `implementation`(구현 편차 DEV-### 처리), `correction`(문서 오류 수정)
 
@@ -1224,9 +1225,23 @@ CR-041 구현 cascade와 로컬 검증은 2026-09-14에 종료했다. 사용자�
 
 | 항목 | 기록 |
 | --- | --- |
-| 유형 / 상태 | correction / open |
+| 유형 / 상태 | correction / closed |
 | 근거 | 사용자 지시(2026-12-17). CR-096 커밋 `b592204`가 `packages/react/.vitest/attachments/df48385f419206987be6e4d2313bddd0c4f2c027.png`와 `packages/react/.vitest/attachments/failure-screenshots/zz-rg-probe.browser.test.tsx/chromium-old-step---ArrowDown--press-and-release-with-a-late-focus-move.png`(각 8,814바이트)를 넣었다. 둘 다 CR-096 재현용 임시 시험의 실패 스크린숏이다. Vitest 5는 프로젝트 루트의 `.vitest`를 산출물 디렉터리 기본값으로 쓰는데(`vitest/dist/chunks/plugin.d.*.d.ts`의 `@default '.vitest'`), 루트 `.gitignore`에는 `test-results/`만 있고 `.vitest/`가 없었다 |
 | 설계 | PNG 2장을 `git rm`으로 지운다. 루트 `.gitignore`의 빌드 산출물 묶음에 `.vitest/`를 더해 모든 패키지의 Vitest 산출물을 무시한다 |
 | 경계 | 발행 파일 변경 없음(`packages/react` `files`는 `dist`, `README.md`, `LICENSE`). 지운 파일이 `packages/react` 안에 있어 PR CI의 `changeset status` 게이트가 changeset을 요구하므로 react `patch` changeset을 둔다(DEV-069 규칙, CR-096과 같은 방식). 그 patch는 1.0까지 열어 둔 Version packages PR #113에 합쳐진다. 1.0 실사용 기간에 영향 없다 |
 | 검증 (로컬) | 원장 CR-097 절 |
+| CI · 종료 | PR #136 CI 6잡 통과(head `ae99085`). 병합 `4a3fe1d` 뒤 main CI #400, Release #189, Deploy Docs #137 통과. closed (2026-12-17 AC-5 판정 PR에서 기록) |
+
+## CR-098 FR-DX-006 AC-5 판정 기록 (2026-12-17)
+
+| 항목 | 기록 |
+| --- | --- |
+| 유형 / 상태 | 소비자 검증 (기록) / open |
+| 근거 | AC-5는 agent-ai-platform이 1.0 후보를 main에서 4주 이상 쓰고, Conductor 클래스·값을 덮는 로컬 재정의가 0건이거나 남은 각 항목이 앱 고유로 판정돼 있기를 요구한다(OD-005). 후보 0.21.0의 기간은 2026-11-19 ~ 2026-12-17이다(원장 §5.2). 사용자가 기간 종료 뒤 판정 기록을 지시했다 |
+| 재수집 (2026-12-17) | 원장 CR-098 절. agent-ai-platform main `c323530`(PR #28, 2026-11-19)에서 바뀐 것이 없다. `packages/web`은 세 패키지 0.21.0을 쓰고, `.cdt-*` 선택자를 가진 규칙은 `app.css`의 `.cdt-btn` 배치 규칙뿐이다. 원장 §5.2의 7규칙과 같은 선택자·선언이다 |
+| 판정 | **충족.** 4주를 채웠고, 남은 재정의는 모두 §5.2에서 앱 고유로 판정된 항목이다. 새 재정의는 없다 |
+| 한계 | 기간 중 agent-ai-platform에는 커밋·이슈·PR이 없었고, 이 저장소에도 이슈가 없었다. 이 판정은 "새 재정의나 결함 보고가 생기지 않았다"는 뜻이며, 기간 중 앱이 새 화면이나 기능으로 Conductor를 더 넓게 써 봤다는 뜻은 아니다 |
+| 경계 | 문서만 바꾼다. 1.0 발행(AC-7 `fixed` 전환, Version packages #113, CR-092 publish Node 확인)은 사용자 지시로만 한다 |
+| 검증 (로컬) | 원장 CR-098 절 |
 | CI · 종료 | PR CI 통과로 닫는다 |
+
