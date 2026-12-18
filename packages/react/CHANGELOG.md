@@ -1,5 +1,66 @@
 # @conductor-by-89soone/react
 
+## 1.0.0
+
+### Major Changes
+
+- a56996d: Conductor 1.0: the public contract is stable. Nothing is removed or renamed, so this release ships the same code as the last 0.x release under version 1.0.0.
+
+  Migration:
+
+  - **From 0.21.x:** move all three packages to `1.0.0` together. No code changes.
+  - **From an earlier 0.x:** first read each package's CHANGELOG between your version and 0.21.0. Intended visual redesigns shipped as minors in 0.x; the newer ones start with `Visual change:`. Then do the step above.
+  - **Keep the three packages on one version.** From 1.0.0 they always share a version number (changesets `fixed`). In 0.x a package without changes kept its old number.
+  - **If your build minifies CSS with Lightning CSS** (Vite 8 does by default): keep `:dir()` as the css README section "Keep `:dir()` when your build uses Lightning CSS" shows. Otherwise, for browser targets below Chrome 120, right-to-left mirroring stops following the `dir` attribute. This is a build setting in your app; the stylesheet is the same as 0.21.0.
+
+  What 1.0 promises:
+
+  - **The public contract** (FR-DX-006 AC-1):
+
+    - `exports` entry points
+    - React exports and props types
+    - token keys and their `--cdt-*` names
+    - `cdt-*` class names
+    - `data-cdt-theme` and the documented `data-*` attributes
+    - `@layer cdt.*` names and order
+    - CLI names and options
+
+    Markup without a `cdt-` class, and Radix internals, are not part of it.
+
+  - **Removing or renaming any of these** is a major release with a migration note.
+  - **A new value or look under an existing name** is a minor. Its changelog entry starts with `Visual change:`. A bug-fix correction is a patch.
+  - **Deprecation:** an API due for removal stays for at least one minor. It carries an `@deprecated` JSDoc tag and warns once in development builds. It is removed in the next major. A deprecated class or custom property is announced in the changelog and kept for the same period.
+
+  Refs: CR-082 CR-099 WP-043 FR-DX-006 FR-DX-005
+
+### Patch Changes
+
+- bf87486: Internal only, no change to what you install: two accessibility browser tests now wait for focus to enter the menu before pressing keys. The built package is unchanged.
+
+  Refs: CR-086 WP-043 FR-A11Y-002
+
+- b592204: Internal only, no change to what you install: the RadioGroup keyboard accessibility test now holds ArrowDown until the choice changes, so a fast key release on a busy CI runner can no longer beat Radix's deferred focus move. The built package is unchanged.
+
+  Refs: CR-096 WP-043 FR-A11Y-002
+
+- 5e92f1f: Internal only, no change to what you install: the source gains a development-build deprecation helper for future deprecations (FR-DX-006 AC-3). It is not exported and nothing calls it yet, so the built package is byte-identical to 0.21.0.
+
+  Refs: CR-082 WP-043 FR-DX-006
+
+- ae99085: Internal only, no change to what you install: two debug screenshots that a test run left in `packages/react/.vitest/` were removed from the repository, and `.vitest/` is now ignored. They were never part of the published files.
+
+  Refs: CR-097 WP-043 FR-A11Y-002
+
+- fea915f: Internal only, no change to what you install: the packages' test scripts move to Vitest 5. The css package's `vitest` devDependency becomes 5.1.2, and the react package's test scripts name the root Vitest config, because Vitest 5 no longer looks for it in parent directories. The built packages are unchanged.
+
+  Refs: CR-089 NFR-002
+
+- Updated dependencies [a56996d]
+- Updated dependencies [d80ae33]
+- Updated dependencies [fea915f]
+  - @conductor-by-89soone/tokens@1.0.0
+  - @conductor-by-89soone/css@1.0.0
+
 ## 0.21.0
 
 ### Minor Changes
