@@ -116,7 +116,8 @@
 | CR-095 | 2026-12-16 | correction | 사용자 지시 (2026-12-16): "권장 순서대로 진행"(개선 점검 1순위, semver 권고) | **새로 공개된 `semver` 권고(moderate 1)를 정리해 `pnpm audit`를 0건으로 되돌린다.** overrides `semver@>=7.0.0 <7.8.6` → 7.8.6 | NFR-002 | 보안 아키텍처 §3.2, 원장 v0.95(CR-095 절), `package.json` overrides, `pnpm-lock.yaml` | closed |
 | CR-096 | 2026-12-16 | correction | main CI #394(`2b7e1db`) verify(node 24) 실패 | **RadioGroup 키보드 접근성 시험의 경쟁 상태를 없앤다.** Radix는 화살표 keydown 뒤 `setTimeout`으로 포커스를 옮기고, 포커스가 들어올 때 화살표 키가 아직 눌려 있어야 radio를 선택한다. 시험이 키를 누르자마자 떼면 keyup이 먼저 와 선택이 일어나지 않을 수 있다. 시험 단계가 값이 바뀔 때까지 ArrowDown을 누른 채로 두고 그 뒤에 뗀다 | FR-A11Y-002, JOB-CI-002 | 원장 v0.97(CR-096 절), `packages/react/src/testing/a11y-scenarios.tsx`, `packages/react/src/testing/a11y.browser.test.tsx`, `.changeset/internal-a11y-radio-test.md` | closed |
 | CR-097 | 2026-12-17 | correction | 사용자 지시 (2026-12-17): "CR-096을 닫는 문서 정리 PR"에서 #135 커밋 `b592204`가 실수로 넣은 디버그 스크린숏 2장 삭제, `.gitignore` 필요 여부 확인 | **Vitest 산출물이 저장소에 다시 들어오지 않게 한다.** `packages/react/.vitest/attachments/` 아래 PNG 2장(CR-096 임시 재현 시험의 실패 스크린숏)을 지우고, 루트 `.gitignore`에 `.vitest/`를 더한다 | NFR-005, FR-A11Y-002 | 원장 v0.98(CR-097 절), `.gitignore`, `.changeset/internal-remove-vitest-attachments.md` | closed |
-| CR-098 | 2026-12-17 | 소비자 검증 (기록) | 사용자 지시 (2026-12-17): "판정 기록 요청"(AC-5 관찰 기간 2026-11-19 ~ 12-17 종료) | **FR-DX-006 AC-5를 판정해 기록한다.** agent-ai-platform main의 Conductor 재정의를 다시 모아 원장 §5.2와 대조하고, 1.0 준비도 AC-5 행을 `충족`으로 바꾼다. 1.0 발행은 이 CR 밖이다 | FR-DX-006, WP-043 | 원장 v0.99(§5.2 판정, WP-043 행, CR-098 절), 릴리스 검증 계획 v0.34(1.0 준비도 AC-5 행), RTM v0.28(FR-DX-006 행) | open |
+| CR-098 | 2026-12-17 | 소비자 검증 (기록) | 사용자 지시 (2026-12-17): "판정 기록 요청"(AC-5 관찰 기간 2026-11-19 ~ 12-17 종료) | **FR-DX-006 AC-5를 판정해 기록한다.** agent-ai-platform main의 Conductor 재정의를 다시 모아 원장 §5.2와 대조하고, 1.0 준비도 AC-5 행을 `충족`으로 바꾼다. 1.0 발행은 이 CR 밖이다 | FR-DX-006, WP-043 | 원장 v0.99(§5.2 판정, WP-043 행, CR-098 절), 릴리스 검증 계획 v0.34(1.0 준비도 AC-5 행), RTM v0.28(FR-DX-006 행) | closed |
+| CR-099 | 2026-12-18 | implementation (발행 준비) | 사용자 지시 (2026-12-18): "발행 PR 초안 요청" — 1.0 발행 PR을 draft로, 병합·npm 발행 없음 | **인프라 운영 §6 8항의 1.0 발행 PR을 연다.** `.changeset/config.json`의 `linked`를 `fixed`로 옮기고, 세 패키지 major changeset **conductor-1-0-0**(초안 + 초안 뒤 변경인 Lightning CSS 안내 한 줄)을 더하고, **.changeset/README.md**를 `fixed`로 고친다 | FR-DX-006 AC-7, FR-DX-005 AC-3·AC-4, WP-043 | `.changeset/config.json`, `.changeset/conductor-1-0-0.md`, `.changeset/README.md`, 검증 계획 v0.35(AC-6·AC-7 행), 원장 v1.00(WP-043 행, CR-099 절), RTM v0.29 | open |
 
 유형: `scope`(범위 변경), `design`(설계 변경), `implementation`(구현 편차 DEV-### 처리), `correction`(문서 오류 수정)
 
@@ -1236,12 +1237,24 @@ CR-041 구현 cascade와 로컬 검증은 2026-09-14에 종료했다. 사용자�
 
 | 항목 | 기록 |
 | --- | --- |
-| 유형 / 상태 | 소비자 검증 (기록) / open |
+| 유형 / 상태 | 소비자 검증 (기록) / closed |
 | 근거 | AC-5는 agent-ai-platform이 1.0 후보를 main에서 4주 이상 쓰고, Conductor 클래스·값을 덮는 로컬 재정의가 0건이거나 남은 각 항목이 앱 고유로 판정돼 있기를 요구한다(OD-005). 후보 0.21.0의 기간은 2026-11-19 ~ 2026-12-17이다(원장 §5.2). 사용자가 기간 종료 뒤 판정 기록을 지시했다 |
 | 재수집 (2026-12-17) | 원장 CR-098 절. agent-ai-platform main `c323530`(PR #28, 2026-11-19)에서 바뀐 것이 없다. `packages/web`은 세 패키지 0.21.0을 쓰고, `.cdt-*` 선택자를 가진 규칙은 `app.css`의 `.cdt-btn` 배치 규칙뿐이다. 원장 §5.2의 7규칙과 같은 선택자·선언이다 |
 | 판정 | **충족.** 4주를 채웠고, 남은 재정의는 모두 §5.2에서 앱 고유로 판정된 항목이다. 새 재정의는 없다 |
 | 한계 | 기간 중 agent-ai-platform에는 커밋·이슈·PR이 없었고, 이 저장소에도 이슈가 없었다. 이 판정은 "새 재정의나 결함 보고가 생기지 않았다"는 뜻이며, 기간 중 앱이 새 화면이나 기능으로 Conductor를 더 넓게 써 봤다는 뜻은 아니다 |
 | 경계 | 문서만 바꾼다. 1.0 발행(AC-7 `fixed` 전환, Version packages #113, CR-092 publish Node 확인)은 사용자 지시로만 한다 |
 | 검증 (로컬) | 원장 CR-098 절 |
-| CI · 종료 | PR CI 통과로 닫는다 |
+| CI · 종료 | PR #137 CI 6잡 통과(head `2f89399`). 병합 `0ba51d2` 뒤 main CI #403, Release #190, Deploy Docs #138 통과. closed (2026-12-18 1.0 발행 PR에서 기록) |
+
+## CR-099 1.0.0 발행 PR (2026-12-18)
+
+| 항목 | 기록 |
+| --- | --- |
+| 유형 / 상태 | implementation (발행 준비) / open |
+| 근거 | 1.0 준비도 표에서 AC-5가 충족되었다(CR-098). 사용자가 발행 PR 초안을 지시했다("발행 PR 초안 요청"). 병합과 npm 발행은 따로 확인받는다 |
+| 설계 | 인프라 운영 §6 8항 그대로다. ① `fixed: [[tokens, css, react]]`, `linked: []`(FR-DX-006 AC-7). ② major changeset **conductor-1-0-0**은 §6 8항 초안이고, 초안(2026-11-23) 뒤에 들어온 소비자 관련 변경인 CR-094의 Lightning CSS `:dir()` 안내를 `Migration:` 절에 한 줄 더한다. 나머지 대기 changeset(내부 시험·Vitest 5·폐기 경고 장치·`.vitest` 정리)은 발행 파일을 바꾸지 않는다. ③ **.changeset/README.md**의 `linked` 설명을 `fixed`로, 마이그레이션 노트 형식을 `Migration:` 줄로 고친다 |
+| 발행 경로 | 이 PR 병합은 발행이 아니다. 병합하면 release `version` 잡이 Version packages PR #113을 세 패키지 1.0.0으로 갱신한다. 그 PR 병합 뒤 maintainer가 Release 워크플로를 수동 실행해야 `publish` 잡이 돈다(§6 2 ~ 6). 각 단계는 사용자 지시로만 한다 |
+| 경계 | 발행 파일 변경 없음. 지금 main의 `npm pack` 결과는 npm 0.21.0 tarball과 `dist`가 같고, css README와 `package.json`(workspace 표기·필드 순서·개발 의존성·scripts)만 다르다 |
+| 검증 (로컬) | 원장 CR-099 절 |
+| CI · 종료 | 1.0.0 발행 뒤 npm 확인으로 닫는다. FR-DX-006과 CR-092도 그때 닫는다 |
 

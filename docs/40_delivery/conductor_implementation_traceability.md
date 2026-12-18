@@ -1,6 +1,6 @@
 # Conductor Design System 구현 추적 원장
 
-> 상태: review | 버전: v0.99 | 갱신일: 2026-12-17
+> 상태: review | 버전: v1.00 | 갱신일: 2026-12-18
 
 ## 1. 목적과 갱신 규칙
 
@@ -433,7 +433,7 @@ agent-ai-platform `packages/web/src/styles/*.css`에서 Conductor 클래스를 �
 | WP-038 | FR-CMP-015 | done | AlertDialog·RadioGroup·ToggleGroup·Avatar·NumberInput(C-077~C-081), `controls.css`, 레지스트리·a11y·SSR 시험, 카탈로그 미리보기·지침. CR-060. |
 | WP-039 | FR-CMP-016 | done | 에이전트 대화 컴포넌트 11종(C-082~C-092), `agent.css`, 레지스트리·a11y·SSR 시험, 카탈로그 미리보기·지침. CR-061. |
 | WP-044 | FR-CMP-017 | done | Separator·Stack·Grid·Heading·Text·Accordion(C-093~C-098), `primitives.css`, 레지스트리·a11y·SSR 시험, 카탈로그 Layout·Typography family와 Accordion, 지침 6종, 시각 기준 12장 (CR-076) |
-| WP-043 | FR-DX-006 AC-4~AC-7, FR-DX-005 | in progress | 1.0 발행. 1단계(CR-077) done — 0.18.0 발행(2026-10-24, release run 148), agent-ai-platform 적용 2026-10-25(4주: ~2026-11-22). 1단계 내용: 소비자 재정의 13규칙 판정(§5.2), 결함 셋 수정(Message 행 폭·`participant`·main 포커스), CLI 옵션 검출, FR-CMP-010~013 §3 이관. 남은 일: 4주 실사용 뒤 재정의 재판정, `fixed` 전환·major changeset·마이그레이션 노트, 사용자 발행 지시. CR-080(2026-11-18): CR-080 릴리스가 새 1.0 후보다. agent-ai-platform 적용 전까지 4주는 시작되지 않는다(사용자가 이번엔 손대지 않기로 했다). 새 후보 0.21.0을 agent-ai-platform이 2026-11-19 적용(DS-PILOT-25, `c323530`) — 4주: 2026-11-19 ~ 2026-12-17. CR-082(2026-11-23): 폐기 경고 장치, 1.0 changeset 초안·발행 PR 절차(인프라 운영 §6 8항), `fixed` 리허설 완료. CR-098(2026-12-17): 4주 뒤 재판정 완료 — AC-5 충족(§5.2). 남은 일: `fixed` 전환·major changeset·마이그레이션 노트, 사용자 발행 지시. |
+| WP-043 | FR-DX-006 AC-4~AC-7, FR-DX-005 | in progress | 1.0 발행. 1단계(CR-077) done — 0.18.0 발행(2026-10-24, release run 148), agent-ai-platform 적용 2026-10-25(4주: ~2026-11-22). 1단계 내용: 소비자 재정의 13규칙 판정(§5.2), 결함 셋 수정(Message 행 폭·`participant`·main 포커스), CLI 옵션 검출, FR-CMP-010~013 §3 이관. 남은 일: 4주 실사용 뒤 재정의 재판정, `fixed` 전환·major changeset·마이그레이션 노트, 사용자 발행 지시. CR-080(2026-11-18): CR-080 릴리스가 새 1.0 후보다. agent-ai-platform 적용 전까지 4주는 시작되지 않는다(사용자가 이번엔 손대지 않기로 했다). 새 후보 0.21.0을 agent-ai-platform이 2026-11-19 적용(DS-PILOT-25, `c323530`) — 4주: 2026-11-19 ~ 2026-12-17. CR-082(2026-11-23): 폐기 경고 장치, 1.0 changeset 초안·발행 PR 절차(인프라 운영 §6 8항), `fixed` 리허설 완료. CR-098(2026-12-17): 4주 뒤 재판정 완료 — AC-5 충족(§5.2). 남은 일: `fixed` 전환·major changeset·마이그레이션 노트, 사용자 발행 지시. CR-099(2026-12-18): 발행 PR — `fixed` 전환·major changeset **conductor-1-0-0**·README. 남은 일: 발행 PR 병합, Version packages PR(1.0.0) 병합, Release 수동 실행, npm 확인(모두 사용자 지시). |
 | WP-045 | FR-CMP-018 | done | ContextMenu·Slider·Tree(C-099~C-101), `extensions.css`, Radix ContextMenu 2.3.7·Slider 1.4.7과 `@headless-tree/core` 1.7.0, 레지스트리·a11y(키보드 경로 포함)·카탈로그·지침, 시각 기준. CR-078. 새 필터 칩은 FR-CMP-010에 이미 있어 만들지 않았다. PR #97 병합 `27787df`, Version packages #98 `640570c`, release run 152 — npm css·react 0.19.0(2026-10-25). |
 | WP-046 | FR-CMP-010 AC-7·AC-8, FR-CMP-011 AC-6, FR-CMP-014 AC-6 | done | CommandPalette IME 확정 Enter 차단·`Command.description`·`disabledReason`, `DataTable fit`, 토큰 `workbench.stickyOffset`, `RelationEdge.inferred`·`layout="focus"`, 문서 워크벤치 뒤로 가기 복원. CR-079. PR #100 CI 통과(`a150b63`). 병합 `1350fc3`, Version packages #101 `10876da`, release run 156 — npm tokens·css·react 0.20.0(2026-10-29). |
 | WP-047 | FR-CMP-019, FR-CMP-018 AC-5, FR-CMP-005 AC-7, FR-CMP-007 AC-6, FR-CMP-010 AC-9, FR-CMP-011 AC-7 | done | 개발 도구 권고 15건 정리(`pnpm audit` 0건, vitest 4.1.12), Radix 2026-10-12 묶음·`@headless-tree/core` 1.8.0·`react-day-picker` 10.0.2, Tree 타이프어헤드, 필드 배경 통일(`input.background`), 선택 행 레일, 표 셀 줄바꿈, 관계 그래프 라벨 맞춤, FileUpload(C-102). CR-080. PR #103 병합 `dadf95a`, Version packages #104 `ad4d9c2`, release run 160 — npm tokens·css·react 0.21.0(2026-11-19). 이 버전이 새 1.0 후보다 |
@@ -1093,4 +1093,17 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | 재정의 재수집 | `packages/web/src/styles/*.css`(app·layers·tokens) 중 `.cdt-` 선택자는 `app.css`의 `.cdt-btn`뿐이다: 593(`flex: 1`), 743(로그인 `width: 100%; margin-top: 12px`), 833–834(`flex: 1 1 auto`), 875·887–888·903–910(좁은 화면 `width: 100%`). DS-PILOT-23의 593, 767, 857–858, 899, 911–912, 927–934와 같은 선택자·선언이고, `56fa3e0`(#27 전)의 같은 줄과 대조했다. `.cdt-message`·`.thread-message--other`·`.cdt-app-shell__main` 규칙은 없다. `layers.css`는 레이어 순서 선언, `tokens.css`는 `--cdt-*`를 읽는 앱 별칭뿐이라 Conductor 값을 덮지 않는다 |
 | 판정 | AC-5 충족. 남은 재정의는 모두 §5.2에서 앱 고유로 판정된 항목이다. 릴리스 검증 계획 1.0 준비도 AC-5 행 `충족` |
 | 한계 | 기간 중 agent-ai-platform 커밋·이슈·PR 0건, design-system 이슈 0건. 앱을 이번에 다시 빌드하거나 화면을 찍지는 않았다(마지막 화면 비교는 2026-11-19 DS-PILOT-25) |
+| CI · 종료 | PR #137 CI 6잡 통과(head `2f89399`). 병합 `0ba51d2` 뒤 main CI #403, Release #190, Deploy Docs #138 통과. CR-098 closed |
+
+### CR-099 1.0.0 발행 PR (2026-12-18)
+
+| 범위 | 결과 |
+| --- | --- |
+| 지시 | 사용자 지시(2026-12-18): "발행 PR 초안 요청" — 1.0 발행 PR을 draft로, 병합·npm 발행 없음 |
+| 기준 | main `0ba51d2` |
+| 변경 | `.changeset/config.json` `fixed: [[tokens, css, react]]`, `linked: []`. `.changeset/conductor-1-0-0.md`(세 패키지 major, 인프라 운영 §6 8항 초안 + Lightning CSS `:dir()` 안내 한 줄, Refs에 CR-099). `.changeset/README.md`의 그룹·마이그레이션 노트 설명 |
+| 0.21.0 대조 (로컬) | `pnpm build` 뒤 세 패키지를 `npm pack`해 npm의 0.21.0 tarball과 비교했다. `dist` 파일은 모두 같다. 다른 파일은 css `README.md`(CR-094)와 세 `package.json`(workspace 표기, 필드 순서, css의 `vitest` 5.1.2, react의 test scripts)뿐이다. 런타임 `dependencies`·`peerDependencies` 값은 같다 |
+| 리허설 (로컬, 되돌림) | `changeset status`: 세 패키지 major. `changeset version`: 세 패키지 0.21.0 → 1.0.0, 세 CHANGELOG에 `## 1.0.0`·`### Major Changes`와 `Migration:` 절이 렌더되고 대기 patch 항목이 함께 들어갔다. 커밋을 `git reset --hard`로 되돌려 작업 트리를 깨끗이 했다 |
+| 게이트 (로컬) | check:changesets 7개 0건 위반, validator `--strict` OK |
+| 발행 경로 | 이 PR 병합 → release `version` 잡이 Version packages PR #113을 1.0.0으로 갱신 → 그 PR 병합 → Release 수동 실행(`publish`, Node 22.24.0 첫 실행, CR-092) → npm 확인. 각 단계는 사용자 지시로만 |
 
