@@ -1,6 +1,6 @@
 # Conductor Design System 릴리스 검증 계획
 
-> 상태: review | 버전: v0.35 | 갱신일: 2026-12-18
+> 상태: review | 버전: v0.36 | 갱신일: 2026-12-18
 
 ## 1. 목적과 범위
 
@@ -140,7 +140,7 @@ build 후 typecheck; test/lint/lint:deps/lint:tokens/check:contrast/test:a11y/te
 
 ## 1.0 준비도 (CR-075, FR-DX-006)
 
-1.0.0은 아래 표가 모두 `충족`이 된 뒤 사용자 지시로만 발행한다(REL-005). OD-005 ~ OD-008은 2026-10-24 CR-076으로 닫혔다. 2026-10-25 측정이다(CR-077, WP-043 착수).
+1.0.0은 아래 표가 모두 `충족`이 된 뒤 사용자 지시로만 발행한다(REL-005). **발행 (2026-12-18, CR-099):** 표가 모두 충족되었고 사용자 지시로 tokens·css·react 1.0.0을 발행했다(Release #193, main `3bdc96c`, npm `latest` 1.0.0, provenance 포함). FR-DX-006은 검증됨이다. OD-005 ~ OD-008은 2026-10-24 CR-076으로 닫혔다. 2026-10-25 측정이다(CR-077, WP-043 착수).
 
 **1.0 후보 버전.** CR-077을 담은 다음 릴리스(css·react 0.18.0, tokens 0.14.0)를 1.0 후보로 둔다. AC-5의 4주는 agent-ai-platform main이 그 버전을 쓰기 시작한 날부터 센다. 운영 가정: 4주 안에 기존 공개 표면이나 기존 컴포넌트의 시각을 바꾸는 minor가 나오면 그 버전이 새 후보가 되고 4주를 다시 센다. 공개 표면 기준(**public-surface.txt**)과 기존 시각 기준 이미지를 바꾸지 않는 patch는 기간을 끊지 않는다. 새 컴포넌트만 더하는 minor(`check:api` 차이가 `+`뿐이고 기존 기준 이미지가 그대로)도 기간을 끊지 않는다(2026-10-25 사용자 결정, CR-078). 그런 컴포넌트는 소비자 앱의 실사용 없이 1.0 계약에 들어가며, 근거는 단위·브라우저·시각 시험이다. 같은 결정을 기존 컴포넌트의 선택 prop·선택 인자·새 토큰·새 클래스에도 적용한다(CR-079): `check:api` 차이는 추가와 `layoutRelationNodes`가 선택 인자를 얻은 시그니처 한 줄이고, 기존 기준 이미지는 그대로여야 한다. CI visual regression이 이를 판정하며, 기준 이미지가 하나라도 바뀌면 그 릴리스가 새 후보다.
 
@@ -153,10 +153,10 @@ build 후 typecheck; test/lint/lint:deps/lint:tokens/check:contrast/test:a11y/te
 | AC-1·AC-2 ④ `cdt-*` 클래스 이름 | `pnpm check:api`가 빌드된 세 스타일시트(index·component·agent)의 클래스 목록을 기준과 대조한다. dist에서 `cdt-badge__dismiss`를 `cdt-badge__close`로 바꾼 변이에서 `SURFACE-DRIFT`로 실패하고 지운 이름(-)과 더한 이름(+)을 보였다(WP-041) | 충족 | — |
 | AC-1 ⑤ `data-*`, ⑥ `@layer`, ⑦ CLI | 같은 기준이 스타일시트 선택자의 `data-*` 속성 이름, 레이어 순서 문장, tokens CLI 이름 셋과 그 옵션·위치 인자 8줄(`bin arguments`)을 담는다. 옵션은 각 CLI가 모르는 인자에 출력하는 사용법 줄에서 읽는다. dist에서 `--watch`를 사용법에서 지운 변이에서 `SURFACE-DRIFT`로 실패하고 지운 줄을 `-`로 보였다(CR-077) | 충족 | — |
 | AC-3 폐기 절차 | API 계약 §6.4가 절차를 정한다. `@deprecated`가 붙은 공개 API는 0건이다. React 공개 API의 개발 빌드 경고 장치 `warnDeprecated`와, `@deprecated` 소스가 그 장치를 부르는지 보는 시험이 있다(CR-082). 부르는 곳이 없어 발행 dist에는 들어가지 않는다 | 충족 (React 공개 API) | 토큰 JS 키 경고·문서 사이트 표식은 첫 폐기 때 |
-| AC-4 CI 잡 | verify(Node 20·22)·docs e2e·visual regression 녹색(PR #88·#90). WP-042가 consumers·cross-browser 잡을 더한다. CR-088부터 verify는 Node 22·24이고 소비자 Node 20은 consumers 잡이 잰다 | 충족 | 1.0 후보 커밋에서 다시 |
+| AC-4 CI 잡 | verify(Node 20·22)·docs e2e·visual regression 녹색(PR #88·#90). WP-042가 consumers·cross-browser 잡을 더한다. CR-088부터 verify는 Node 22·24이고 소비자 Node 20은 consumers 잡이 잰다 | 충족 | — (1.0 발행 커밋: PR #138 CI 6잡, main CI #406·#408 통과) |
 | AC-4 NFR-005 매트릭스 | consumers 잡(JOB-CI-006)이 Vite+React 18.3.1, Vite+React 19.2.8, Next 16.3.1+React 19.2.8 소비자를 설치·typecheck·빌드·브라우저 구동한다. cross-browser 잡(JOB-CI-007)이 Firefox·WebKit에서 엔진 스모크 4건씩, 8/8 통과(PR #91 첫 실행). Edge는 Chromium 엔진이다 | 충족 | — |
-| AC-4 FR 상태 | 원장 §3 매핑 표의 FR은 FR-DX-006(진행 중)을 빼고 `검증됨`이다. FR-CMP-010 ~ FR-CMP-013을 CR-041 WP 표에서 §3 표로 옮겼다(CR-077). FR-DX-006은 이 표가 모두 충족되고 1.0을 발행할 때 닫힌다 | 충족 (FR-DX-006 제외) | 1.0 후보 커밋에서 다시 |
-| AC-4 open DEV | 0건. DEV-072는 CR-094로(2026-12-15), DEV-073은 CR-091로 닫혔다. DEV-065는 WP-042로, DEV-069는 CR-082로, DEV-071은 CR-084로, DEV-070은 CR-085로, DEV-049는 CR-086으로 닫혔다. DEV-049는 audit 제외 목록의 `braces` 권고였고, 2026-11-25 제외 없이도 `pnpm audit --audit-level high`가 0건이다 | 충족 | 1.0 후보 커밋에서 다시 |
+| AC-4 FR 상태 | 원장 §3 매핑 표의 FR은 모두 `검증됨`이다. FR-CMP-010 ~ FR-CMP-013을 CR-041 WP 표에서 §3 표로 옮겼다(CR-077). FR-DX-006은 1.0.0 발행(2026-12-18, CR-099)으로 검증됨이 되었다 | 충족 | — |
+| AC-4 open DEV | 0건. DEV-072는 CR-094로(2026-12-15), DEV-073은 CR-091로 닫혔다. DEV-065는 WP-042로, DEV-069는 CR-082로, DEV-071은 CR-084로, DEV-070은 CR-085로, DEV-049는 CR-086으로 닫혔다. DEV-049는 audit 제외 목록의 `braces` 권고였고, 2026-11-25 제외 없이도 `pnpm audit --audit-level high`가 0건이다 | 충족 | — (1.0 발행 커밋: PR #138 CI 6잡, main CI #406·#408 통과) |
 | AC-5 실사용 검증 | 기준 확정(OD-005). agent-ai-platform이 1.0 후보 0.18.0을 2026-10-25에 main에 병합했다(그 저장소의 DS-PILOT-24, PR #27 `d4e8e04`). 결함 6규칙을 지웠고 남은 재정의는 앱 고유 `.cdt-btn` 배치 7규칙이다(원장 §5.2). 같은 날 15 경로 × 두 테마 비교에서 Thread의 참여자 말풍선 2장 말고는 0.17.0과 같았다. 새 후보 0.21.0을 2026-11-19에 main에 병합했다(DS-PILOT-25, PR #28 `c323530`). 앱 코드·스타일 변경 0, 남은 재정의는 같은 7규칙이고, 15 경로 × 두 테마에서 20장이 같고 10장은 필드 배경 통일만 달랐다. 2026-12-17 기간 종료 뒤 다시 모은 재정의는 같은 앱 고유 7규칙이고 새 재정의는 없다(CR-098, 원장 §5.2). 기간 중 앱 저장소의 커밋·이슈·PR은 없었다 | 충족 (2026-12-17, CR-098) | — |
 | AC-6 컴포넌트 범위 | 기준 확정(OD-007)과 보강(CR-078): 공개 컴포넌트 67개 + FR-CMP-017 6종(0.17.0 배포) + FR-CMP-018 ContextMenu·Slider·Tree(WP-045, 0.19.0 배포) + FR-CMP-019 FileUpload(WP-047, CR-080, 0.21.0 배포 — npm 0.21.0 tarball에 `dist/file-upload.d.ts`). OD-007 후보가 모두 들어갔다 | 충족 | — |
-| AC-7 버전 정렬 | 기준 확정(OD-008): 1.0.0부터 `fixed`. 지금 발행본은 tokens·css·react 0.21.0(`linked`, 2026-11-19 CR-080 릴리스. CR-079부터 세 패키지가 같은 번호다). 1.0 발행 PR(CR-099)이 `.changeset/config.json`을 `fixed`로 옮기고 세 패키지 major changeset을 더한다. 로컬 `changeset version` 리허설(2026-12-18)에서 세 패키지가 1.0.0이 되었다 | 발행 PR 열림 (CR-099). 1.0.0 발행 확인 때 충족 | 발행 PR 병합, Version packages PR 1.0.0 병합, Release 수동 실행 — 모두 사용자 지시로. WP-043에서 `fixed`로 전환. 절차와 changeset 초안은 인프라 운영 §6 8항. 2026-11-23 리허설에서 세 패키지가 1.0.0으로 함께 올랐다. `fixed`에서는 변경 없는 패키지도 오르므로 FR-DX-005 AC-3을 0.x로 한정했다(CR-082). react 0.21.1 patch의 Version packages PR #113은 사용자 결정으로 1.0까지 열어 둔다(2026-11-24) |
+| AC-7 버전 정렬 | 기준 확정(OD-008): 1.0.0부터 `fixed`. 1.0 발행 PR #138(CR-099)이 `.changeset/config.json`을 `fixed`로 옮기고 세 패키지 major changeset을 더했다. Version packages #113이 세 패키지를 함께 1.0.0으로 올렸고, Release #193이 세 패키지 1.0.0을 발행했다(2026-12-18). 0.x 동안은 `linked`였다(CR-079부터 같은 번호) | 충족 (2026-12-18, CR-099) | — |
