@@ -110,14 +110,14 @@
 | CR-089 | 2026-11-27 | correction | 사용자 지시 (2026-11-25): "권장 순서대로 진행해"(개선 점검 4순위, 개발 도구 메이저) | **개발 도구를 최신 메이저로 올린다. 도구마다 PR 하나로 하고, 각 PR은 발행 산출물(`dist`)이 바뀌지 않음을 보인다.** 첫 PR은 eslint 10(@eslint/js 10, globals 17, typescript-eslint 8.74). 이어서 vite 8·@vitejs/plugin-react 6, vitest 5, tsup 9, TypeScript 7, Playwright 1.65, changesets 3, size-limit 14, jsdom 31, @types/node | NFR-002, NFR-005, ADR-009 | 보안 아키텍처 §3.2, 원장 v0.85(CR-089 절), `package.json`, `pnpm-lock.yaml` | open |
 | CR-090 | 2026-12-01 | correction | 사용자 지시 (2026-11-25): "권장 순서대로 진행해"의 개발 도구 갱신 중 발견. 릴리스 audit 게이트(NFR-002) 유지 | **새로 공개된 보안 권고 4건을 정리해 `pnpm audit --audit-level high`를 0건으로 되돌린다.** `cross-spawn` 7.0.6(critical, GHSA-ghv9-86vm-4v8m, `@changesets/cli` 2.31.0 경로)은 overrides로 7.1.2, 문서 사이트 `react-router` 7.18.2(high GHSA-2rq8-3rm6-2w8f·GHSA-qhgm-jj2j-75wj, moderate GHSA-mjj8-rxh9-q8f5)는 `react-router-dom` ^7.18.7과 override 7.18.7 | NFR-002, JOB-REL-001 | 보안 아키텍처 §3.2, 원장 v0.88(CR-090 절), `package.json` overrides, `apps/docs/package.json`, `pnpm-lock.yaml` | closed |
 | CR-091 | 2026-12-01 | correction | DEV-073 (Deploy Docs run 126 실패, 2026-12-01). 배포 잡 신뢰성 | **Pages artifact가 run의 artifact 목록에 보일 때까지 기다린 뒤 배포한다.** `deploy-pages`가 업로드 약 0.5초 뒤 목록을 한 번 조회해 `github-pages`를 찾지 못하는 실패가 v4(run 114·118·120)와 v5(run 126)에서 되풀이됐다. 재실행은 artifact가 중복돼 다시 실패한다 | DEV-073, JOB-BUILD-004, FR-DOC-001 | 비동기 작업 v0.19(§2 머리말), 원장 v0.88(DEV-073, CR-091 절), `.github/workflows/deploy-docs.yml` | closed |
-| CR-092 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): "release.yml publish job의 Node 고정 버전을 22.14.0에서 22.22.x로 올려 주세요. 이 변경만 담은 작은 PR로 먼저 올리고, 다음 0.x 발행에서 확인되면 그때 tsup 9, jsdom 31, size-limit 14 업그레이드를 진행" | **publish 잡의 Node 고정을 22.14.0 → 22.24.0으로 올린다.** 이 잡은 `pnpm build`를 돌리는데, CR-089의 남은 도구 중 tsup 9(`^22.18.0`), jsdom 31(`^22.22.2`), size-limit 14(`^22.19.0`)가 22.14.0을 지원하지 않는다. OIDC 최소 조건(Node 22.14.0/npm 11.5.1, CR-022)은 그대로 충족한다 | JOB-REL-001, NFR-002 | 인프라 운영 v0.14(§4), 원장 v0.90(CR-092 절), `.github/workflows/release.yml` | open |
+| CR-092 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): "release.yml publish job의 Node 고정 버전을 22.14.0에서 22.22.x로 올려 주세요. 이 변경만 담은 작은 PR로 먼저 올리고, 다음 0.x 발행에서 확인되면 그때 tsup 9, jsdom 31, size-limit 14 업그레이드를 진행" | **publish 잡의 Node 고정을 22.14.0 → 22.24.0으로 올린다.** 이 잡은 `pnpm build`를 돌리는데, CR-089의 남은 도구 중 tsup 9(`^22.18.0`), jsdom 31(`^22.22.2`), size-limit 14(`^22.19.0`)가 22.14.0을 지원하지 않는다. OIDC 최소 조건(Node 22.14.0/npm 11.5.1, CR-022)은 그대로 충족한다 | JOB-REL-001, NFR-002 | 인프라 운영 v0.14(§4), 원장 v0.90(CR-092 절), `.github/workflows/release.yml` | closed |
 | CR-093 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): #128 다음에 "ws 취약점 수정 PR". 릴리스 audit 게이트(NFR-002) 유지 | **새로 공개된 `ws` 권고(high 3)와 `minimatch` 권고(low 1)를 정리해 `pnpm audit`를 0건으로 되돌린다.** 다음 0.x 발행(CR-092 확인)이 audit 게이트에서 막히지 않게 한다 | NFR-002, JOB-REL-001 | 보안 아키텍처 §3.2, 원장 v0.91(CR-093 절), `package.json` overrides, `pnpm-lock.yaml` | closed |
 | CR-094 | 2026-12-15 | correction | 사용자 결정 (2026-12-15): DEV-072에 "두 가지 모두 진행해 주세요. css README에 소비자 안내를 넣고, 소비자 매트릭스(JOB-CI-006)에 Vite 8 소비자를 추가해 주세요. Vite 8 fixture에는 README에 적은 설정을 그대로 써서, 안내 내용이 맞는지 CI가 확인하게 해 주세요" | **Lightning CSS가 `:dir()`을 낮추는 소비자 빌드를 안내하고, 그 안내를 CI로 확인한다.** css README에 `Features.DirSelector` 제외 설정을 두고, JOB-CI-006에 그 코드 블록을 그대로 쓰는 Vite 8 소비자와 모든 소비자의 `dir="rtl"` 미러링 검사를 더한다 | DEV-072, FR-CSS-006, NFR-005, JOB-CI-006 | 비동기 작업 v0.20(§2.8b), 검증 계획 v0.32, 원장 v0.92(DEV-072, CR-094 절), `packages/css/README.md`, `scripts/check-consumer.mjs`, `.changeset/css-readme-lightningcss-dir.md` | closed |
 | CR-095 | 2026-12-16 | correction | 사용자 지시 (2026-12-16): "권장 순서대로 진행"(개선 점검 1순위, semver 권고) | **새로 공개된 `semver` 권고(moderate 1)를 정리해 `pnpm audit`를 0건으로 되돌린다.** overrides `semver@>=7.0.0 <7.8.6` → 7.8.6 | NFR-002 | 보안 아키텍처 §3.2, 원장 v0.95(CR-095 절), `package.json` overrides, `pnpm-lock.yaml` | closed |
 | CR-096 | 2026-12-16 | correction | main CI #394(`2b7e1db`) verify(node 24) 실패 | **RadioGroup 키보드 접근성 시험의 경쟁 상태를 없앤다.** Radix는 화살표 keydown 뒤 `setTimeout`으로 포커스를 옮기고, 포커스가 들어올 때 화살표 키가 아직 눌려 있어야 radio를 선택한다. 시험이 키를 누르자마자 떼면 keyup이 먼저 와 선택이 일어나지 않을 수 있다. 시험 단계가 값이 바뀔 때까지 ArrowDown을 누른 채로 두고 그 뒤에 뗀다 | FR-A11Y-002, JOB-CI-002 | 원장 v0.97(CR-096 절), `packages/react/src/testing/a11y-scenarios.tsx`, `packages/react/src/testing/a11y.browser.test.tsx`, `.changeset/internal-a11y-radio-test.md` | closed |
 | CR-097 | 2026-12-17 | correction | 사용자 지시 (2026-12-17): "CR-096을 닫는 문서 정리 PR"에서 #135 커밋 `b592204`가 실수로 넣은 디버그 스크린숏 2장 삭제, `.gitignore` 필요 여부 확인 | **Vitest 산출물이 저장소에 다시 들어오지 않게 한다.** `packages/react/.vitest/attachments/` 아래 PNG 2장(CR-096 임시 재현 시험의 실패 스크린숏)을 지우고, 루트 `.gitignore`에 `.vitest/`를 더한다 | NFR-005, FR-A11Y-002 | 원장 v0.98(CR-097 절), `.gitignore`, `.changeset/internal-remove-vitest-attachments.md` | closed |
 | CR-098 | 2026-12-17 | 소비자 검증 (기록) | 사용자 지시 (2026-12-17): "판정 기록 요청"(AC-5 관찰 기간 2026-11-19 ~ 12-17 종료) | **FR-DX-006 AC-5를 판정해 기록한다.** agent-ai-platform main의 Conductor 재정의를 다시 모아 원장 §5.2와 대조하고, 1.0 준비도 AC-5 행을 `충족`으로 바꾼다. 1.0 발행은 이 CR 밖이다 | FR-DX-006, WP-043 | 원장 v0.99(§5.2 판정, WP-043 행, CR-098 절), 릴리스 검증 계획 v0.34(1.0 준비도 AC-5 행), RTM v0.28(FR-DX-006 행) | closed |
-| CR-099 | 2026-12-18 | implementation (발행 준비) | 사용자 지시 (2026-12-18): "발행 PR 초안 요청" — 1.0 발행 PR을 draft로, 병합·npm 발행 없음 | **인프라 운영 §6 8항의 1.0 발행 PR을 연다.** `.changeset/config.json`의 `linked`를 `fixed`로 옮기고, 세 패키지 major changeset **conductor-1-0-0**(초안 + 초안 뒤 변경인 Lightning CSS 안내 한 줄)을 더하고, **.changeset/README.md**를 `fixed`로 고친다 | FR-DX-006 AC-7, FR-DX-005 AC-3·AC-4, WP-043 | `.changeset/config.json`, `.changeset/conductor-1-0-0.md`, `.changeset/README.md`, 검증 계획 v0.35(AC-6·AC-7 행), 원장 v1.00(WP-043 행, CR-099 절), RTM v0.29 | open |
+| CR-099 | 2026-12-18 | implementation (발행 준비) | 사용자 지시 (2026-12-18): "발행 PR 초안 요청" — 1.0 발행 PR을 draft로, 병합·npm 발행 없음 | **인프라 운영 §6 8항의 1.0 발행 PR을 연다.** `.changeset/config.json`의 `linked`를 `fixed`로 옮기고, 세 패키지 major changeset **conductor-1-0-0**(초안 + 초안 뒤 변경인 Lightning CSS 안내 한 줄)을 더하고, **.changeset/README.md**를 `fixed`로 고친다 | FR-DX-006 AC-7, FR-DX-005 AC-3·AC-4, WP-043 | `.changeset/config.json`, `.changeset/conductor-1-0-0.md`, `.changeset/README.md`, 검증 계획 v0.35(AC-6·AC-7 행), 원장 v1.00(WP-043 행, CR-099 절), RTM v0.29 | closed |
 
 유형: `scope`(범위 변경), `design`(설계 변경), `implementation`(구현 편차 DEV-### 처리), `correction`(문서 오류 수정)
 
@@ -1165,7 +1165,7 @@ CR-041 구현 cascade와 로컬 검증은 2026-09-14에 종료했다. 사용자�
 
 | 항목 | 기록 |
 | --- | --- |
-| 유형 / 상태 | correction / open |
+| 유형 / 상태 | correction / closed |
 | 근거 | CR-089의 남은 도구를 조사하니 tsup 9(`engines.node` `^22.18.0`), jsdom 31(`^22.22.2`), size-limit 14(`^22.19.0`)가 publish 잡의 Node 22.14.0을 지원하지 않는다. publish 잡은 `pnpm build`(react `prebuild`의 vitest·jsdom 포함)를 돈다 |
 | 결정 | 사용자 결정(2026-12-15): publish 잡의 Node만 올리는 작은 PR을 먼저 둔다. 다음 0.x 발행에서 확인되면 그때 세 도구를 올린다. 처음 22.22.x(22.22.3)로 올린 PR #128에 대해, 그 뒤 보안 릴리스를 담도록 "22.24.0으로 바꾼 뒤 병합"(2026-12-15) |
 | 결정 변경 (2026-12-15) | 사용자 결정: 1.0 전에 0.21.1을 따로 발행하지 않는다(Version packages #113은 2026-11-24 결정대로 1.0까지 연다). CR-092는 1.0 발행의 publish 잡에서 처음 확인한다. 위 "다음 0.x 발행에서 확인"을 대신한다. tsup 9·jsdom 31·size-limit 14는 1.0 뒤로 미룬다. 1.0 발행은 따로 지시할 때만 한다 |
@@ -1173,7 +1173,7 @@ CR-041 구현 cascade와 로컬 검증은 2026-09-14에 종료했다. 사용자�
 | 참고 | 22.22.3(2026-05-13) 뒤로 22.23.0(2026-06-17)부터 22.24.0(2026-12-07)까지 보안 릴리스가 다섯 번 있다(nodejs.org dist index의 `security: true`). 22.24.0은 그 다섯 번을 모두 담는다 |
 | 경계 | 패키지·도구 버전 변경 없음. publish 잡은 실제 발행 때만 돌아 PR CI로 검증되지 않는다 |
 | 검증 (로컬) | 원장 CR-092 절 |
-| CI · 종료 | 1.0 발행의 publish 잡 통과로 닫는다(결정 변경 2026-12-15) |
+| CI · 종료 | 1.0 발행의 publish 잡 통과로 닫는다(결정 변경 2026-12-15). Release #193(workflow_dispatch, run 50223013712, main `3bdc96c`, 2026-12-18T04:13Z)의 publish 잡이 `node: v22.24.0`, npm 11.18.0으로 모든 단계를 통과해 세 패키지 1.0.0을 OIDC·provenance로 게시했다. closed (2026-12-18). 미뤄 둔 tsup 9·jsdom 31·size-limit 14(CR-089)는 이제 시작할 수 있다 |
 
 ## CR-093 보안 권고 정리: ws, minimatch (2026-12-15)
 
@@ -1250,11 +1250,12 @@ CR-041 구현 cascade와 로컬 검증은 2026-09-14에 종료했다. 사용자�
 
 | 항목 | 기록 |
 | --- | --- |
-| 유형 / 상태 | implementation (발행 준비) / open |
+| 유형 / 상태 | implementation (발행 준비) / closed |
 | 근거 | 1.0 준비도 표에서 AC-5가 충족되었다(CR-098). 사용자가 발행 PR 초안을 지시했다("발행 PR 초안 요청"). 병합과 npm 발행은 따로 확인받는다 |
 | 설계 | 인프라 운영 §6 8항 그대로다. ① `fixed: [[tokens, css, react]]`, `linked: []`(FR-DX-006 AC-7). ② major changeset **conductor-1-0-0**은 §6 8항 초안이고, 초안(2026-11-23) 뒤에 들어온 소비자 관련 변경인 CR-094의 Lightning CSS `:dir()` 안내를 `Migration:` 절에 한 줄 더한다. 나머지 대기 changeset(내부 시험·Vitest 5·폐기 경고 장치·`.vitest` 정리)은 발행 파일을 바꾸지 않는다. ③ **.changeset/README.md**의 `linked` 설명을 `fixed`로, 마이그레이션 노트 형식을 `Migration:` 줄로 고친다 |
 | 발행 경로 | 이 PR 병합은 발행이 아니다. 병합하면 release `version` 잡이 Version packages PR #113을 세 패키지 1.0.0으로 갱신한다. 그 PR 병합 뒤 maintainer가 Release 워크플로를 수동 실행해야 `publish` 잡이 돈다(§6 2 ~ 6). 각 단계는 사용자 지시로만 한다 |
 | 경계 | 발행 파일 변경 없음. 지금 main의 `npm pack` 결과는 npm 0.21.0 tarball과 `dist`가 같고, css README와 `package.json`(workspace 표기·필드 순서·개발 의존성·scripts)만 다르다 |
 | 검증 (로컬) | 원장 CR-099 절 |
-| CI · 종료 | 1.0.0 발행 뒤 npm 확인으로 닫는다. FR-DX-006과 CR-092도 그때 닫는다 |
+| CI · 종료 | PR #138 CI 6잡 통과(head `a56996d`), 병합 `2014d85`(사용자 지시 2026-12-18). main CI #406, Release #191(version 잡이 Version packages #113을 세 패키지 1.0.0으로 갱신), Deploy Docs #139 통과. #113 병합 `3bdc96c`(사용자 지시) 뒤 main CI #408, Release #192(version, publish skipped), Deploy Docs #140 통과. 이어 Release #193(workflow_dispatch, run 50223013712, main `3bdc96c`, 2026-12-18T04:13Z) 성공(사용자 지시) |
+| 발행 확인 | npm `latest`: tokens·css·react 1.0.0, 세 버전 모두 SLSA provenance(`https://slsa.dev/provenance/v1`) attestation. annotated 태그 `@conductor-by-89soone/{tokens,css,react}@1.0.0`이 `3bdc96c`를 가리키고 origin에 있다. 받은 tarball은 0.21.0과 `dist`·`types`가 같고 `package.json`(버전, 내부 의존성 1.0.0, scripts)과 css `README.md`만 다르다. 레지스트리 메타데이터는 게시 뒤 2 ~ 3분, css tarball은 약 7분 뒤 보였다. closed. FR-DX-006 검증됨, CR-092 closed |
 
