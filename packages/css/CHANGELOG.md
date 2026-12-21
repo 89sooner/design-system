@@ -1,5 +1,12 @@
 # @conductor-by-89soone/css
 
+## 1.0.1
+
+### Patch Changes
+
+- Updated dependencies [3576f6b]
+  - @conductor-by-89soone/tokens@1.0.1
+
 ## 1.0.0
 
 ### Major Changes

@@ -1,5 +1,21 @@
 # @conductor-by-89soone/react
 
+## 1.0.1
+
+### Patch Changes
+
+- 70c8191: Internal only, no change to what you install: the react package's tests move to jsdom 31, and the repository's bundle size check moves to size-limit 14. The built package is byte-identical.
+
+  Refs: CR-089 NFR-002
+
+- 3576f6b: The build moves to tsup 9. The JavaScript is byte-identical. In the type declaration files, type-only names are now exported in their own statement: `export { Avatar, type AvatarProps };` becomes `export { Avatar }; export type { AvatarProps };`. The exported names and types are the same, so your imports do not change.
+
+  Refs: CR-089 NFR-002
+
+- Updated dependencies [3576f6b]
+  - @conductor-by-89soone/tokens@1.0.1
+  - @conductor-by-89soone/css@1.0.1
+
 ## 1.0.0
 
 ### Major Changes
