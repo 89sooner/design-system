@@ -1,6 +1,6 @@
 # Conductor Design System 구현 추적 원장
 
-> 상태: review | 버전: v1.01 | 갱신일: 2026-12-18
+> 상태: review | 버전: v1.02 | 갱신일: 2026-12-21
 
 ## 1. 목적과 갱신 규칙
 
@@ -999,7 +999,9 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | PR 2 · vite 8 | 문서 사이트 vite 6.4.6 → 8.4.0, @vitejs/plugin-react 4.7.0 → 6.3.0, lightningcss 1.33.0(devDependency). vitest 4.1.12도 같은 vite 8.4.0을 쓴다(peer `^6 \|\| ^7 \|\| ^8`). 발행 세 패키지 `dist` 83개 파일 sha256 동일. 문서 `dist` 파일 구성 동일, 1,457,382 → 1,450,178바이트. Lightning CSS가 `:dir(rtl)` 8개를 `:lang()` 목록으로 바꿔 RTL 미러링 시험이 WebKit에서 실패했다(DEV-072). `vite.config.ts`에 `css.lightningcss.exclude: Features.DirSelector`를 두어 `:dir()` 8개가 남고 시험이 통과한다. 남은 CSS 차이는 공백·`translate`→`translateX`·불필요한 `-moz-`/`-webkit-` 접두사 제거·같은 선언 규칙 병합(선택자 28개 동일)이고, `@layer` 첫 등장 순서는 세 파일 모두 같다. 로컬: typecheck, test 968, check:api, test:a11y 422(1 skip), size, lighthouse(LCP p75 1650ms), docs e2e 89, 교차 브라우저 WebKit 4/4, lint, audit 0 |
 | PR 3 · vitest 5 | vitest 4.1.12 → 5.1.2, @vitest/browser-playwright 4.1.12 → 5.1.2(루트·css 패키지). Vitest 5는 상위 디렉터리에서 설정 파일을 찾지 않아 react 패키지의 `prebuild`(`vitest run --project react …`)가 "No projects matched the filter"로 실패했다. react의 `prebuild`·`test` 스크립트에 css 패키지처럼 `--config ../../vitest.config.ts`를 붙였다. 다른 기본값 변경(`clearMocks` 기본 켬, await 없는 비동기 단언 실패, inline 프로젝트의 루트 설정 상속, `expect.poll` 시간 초과 실패)에 걸리는 시험은 없었다. 발행 `dist` 83개 파일 sha256 동일. css·react `package.json`이 바뀌어 내부 patch changeset(`internal-vitest-5`)을 둔다. 로컬: build, typecheck, test 968, check:api, test:a11y 422(1 skip), size, lint, check:changesets |
 | PR 4 · 개발 도구 patch·minor (2026-12-16) | eslint 10.17.0, typescript-eslint 8.76.0, globals 17.15.0, lighthouse 13.8.0, @microsoft/api-extractor 7.61.0, vite 8.4.4, @vitejs/plugin-react 6.3.1, @testing-library/react 16.3.3. 로컬: build, typecheck, test 968, check:api(api-extractor 7.61 보고서 동일), test:a11y 422(1 skip), lint, size, lighthouse(LCP p75 1595ms), docs e2e 89, 교차 브라우저 WebKit 4/4, `pnpm audit --audit-level low` 0건. 발행 `dist` 83개 파일 sha256 동일 |
-| 남은 도구 | tsup 9, TypeScript 7(typescript-eslint 8.74 peer `<6.1.0` 먼저 확인), Playwright 1.65(`Dockerfile.visual`·기준 이미지), @changesets/cli 3, size-limit 14, jsdom 31, @types/node. 사용자 결정(2026-12-15): tsup 9·jsdom 31·size-limit 14는 1.0 뒤(CR-092가 1.0 발행에서 확인된 뒤) |
+| PR 5 · jsdom 31, size-limit 14 (2026-12-21) | 기준 main `b46f2b0`. jsdom ^31.3.0(react·docs), size-limit·@size-limit/esbuild·@size-limit/file 14.3.0(루트). lockfile 189줄 추가·531줄 삭제(size-limit 14의 의존성 정리). 검증(로컬, Node 22.24.0): build 뒤 세 패키지 `dist` 83개 파일이 갱신 전과 같다. typecheck, lint, lint:deps, check:api, test 968, test:a11y 422(1 skip), lint:tokens, check:contrast, size 통과. size-limit 11과 14가 같은 dist에서 Button 1366 B·index.css 16506 B로 같다. `Dockerfile.visual` 이미지(playwright v1.61.1-noble) Node는 v24.17.0 |
+| tsup 9 (보류, 2026-12-21) | 로컬 빌드: JS 동일, `.d.ts` 32개에서 inline `type` export가 별도 `export type { … }` 문으로 나뉜다(다른 줄 0). `check:api` 통과. 발행 산출물이 바뀌므로 사용자 결정 대기(CR-089 경계) |
+| 남은 도구 | tsup 9(발행 `.d.ts` 형식 변경, 사용자 결정 대기), TypeScript 7(typescript-eslint 8.74 peer `<6.1.0` 먼저 확인), Playwright 1.65(`Dockerfile.visual`·기준 이미지), @changesets/cli 3, @types/node. jsdom 31·size-limit 14는 PR 5(2026-12-21) |
 
 ### CR-090 보안 권고 정리: cross-spawn, react-router (2026-12-01)
 
