@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.visual
-    image: conductor-visual:playwright-1.61.1
+    image: conductor-visual:playwright-1.66.1
     environment:
       CI: "true"
       CONDUCTOR_VISUAL_FIXTURE: "${CONDUCTOR_VISUAL_FIXTURE:-}"

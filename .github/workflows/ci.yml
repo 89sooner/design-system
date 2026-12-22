@@ -279,7 +279,7 @@ jobs:
           retention-days: 30
 
   visual:
-    name: visual regression (playwright 1.61.1)
+    name: visual regression (playwright 1.66.1)
     runs-on: ubuntu-latest
     # Job ceiling from the job catalog (async jobs §1, CR-084): a hang fails the job instead of holding a runner.
     timeout-minutes: 10
