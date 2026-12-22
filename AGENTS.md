@@ -8,7 +8,7 @@ Documentation-first product planning repository for Conductor Design System, whi
 
 Conductor extracts the visual language of `/home/roqkf/agent-ai-platform/packages/web` into reusable packages. It ships **npm packages and a static docs site — no server runtime, database, queue, or authentication exists.** The four architecture docs are reinterpreted accordingly (CR-004): backend → build pipeline, API contracts → package public API, data model → token schema, async/events/jobs → CI jobs.
 
-Planned code layout (created by WP-001 onward):
+Code layout:
 
 | Path | Package | Role |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Dependency direction is strictly `tokens → css → react → docs`. A reverse 
 | `docs/10_requirements/srs_final.md` | Final implementation baseline and highest-priority product truth |
 | `docs/00_governance/change_control.md` | Change requests (CR), gate log, cascade records |
 | `docs/40_delivery/conductor_work_packages.md` | Agent-session-sized work packages (WP) derived from release slices |
-| `docs/40_delivery/conductor_implementation_traceability.md` | Living docs-to-code ledger once implementation starts |
+| `docs/40_delivery/conductor_implementation_traceability.md` | Living docs-to-code ledger |
 
 ## Subdirectories
 
@@ -47,7 +47,7 @@ Dependency direction is strictly `tokens → css → react → docs`. A reverse 
 - Scope or baseline changes start with a CR entry in `docs/00_governance/change_control.md`, then cascade from `srs_final.md` downward in the order defined by `docs/README.md`.
 - Document status headers (`> 상태: draft | review | baseline`) are binding. Only the user authorizes `baseline`.
 - Keep IDs stable. Deprecate by marking; do not renumber.
-- Once code exists: tag commits/PRs/tests with FR/WP IDs, update the implementation traceability ledger after every work package, and route doc/code conflicts through DEV -> CR instead of silently changing behavior.
+- Tag commits/PRs/tests with FR/WP IDs, update the implementation traceability ledger after every work package, and route doc/code conflicts through DEV -> CR instead of silently changing behavior.
 - Preserve the repository language and document style.
 
 ## Settled Decisions — Do Not Re-Decide
@@ -76,7 +76,7 @@ python3 ~/.claude/skills/build-srs-prd-env/scripts/validate_srs_prd_env.py --roo
 
 The validator reads a backtick-wrapped token ending in `.md` as a document path. Write token names like **radius.md** and **breakpoint.md** in bold, not backticks.
 
-Code (once it exists):
+Code:
 
 ```bash
 pnpm build          # tokens → css → react → docs, in that order

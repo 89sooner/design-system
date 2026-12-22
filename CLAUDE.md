@@ -4,7 +4,7 @@ This file provides guidance to Claude Code when working with this repository.
 
 ## Repository Type
 
-This repository is a documentation-first SRS/PRD product planning environment for **Conductor Design System**, and it will also hold the implementation.
+This repository holds the SRS/PRD planning documents for **Conductor Design System** and its implementation.
 
 Conductor extracts the visual language of `/home/roqkf/agent-ai-platform/packages/web` into reusable packages. It ships **npm packages and a static docs site — there is no server runtime, database, queue, or authentication.** The architecture docs are reinterpreted accordingly (see `CR-004`):
 
@@ -14,7 +14,7 @@ Conductor extracts the visual language of `/home/roqkf/agent-ai-platform/package
 - `conductor_async_events_jobs.md` → CI jobs and release pipeline
 - `conductor_security_privacy_architecture.md` → supply-chain security
 
-Planned code layout (does not exist until WP-001 lands):
+Code layout:
 
 ```text
 packages/tokens/   # @conductor-by-89soone/tokens — token source, buildTokens & checkContrast CLIs
@@ -105,7 +105,7 @@ python3 ~/.claude/skills/build-srs-prd-env/scripts/validate_srs_prd_env.py --roo
 
 Note for doc authors: the validator reads a backtick-wrapped token ending in `.md` as a document path. Write token names like **radius.md**, **font.size.md**, and **breakpoint.md** in bold, not backticks.
 
-Code (once it exists):
+Code:
 
 ```bash
 pnpm build          # tokens → css → react → docs, in that order
@@ -132,7 +132,7 @@ pnpm size           # Button gzip ≤ 4KB, @conductor-by-89soone/css gzip ≤ 20
 ## Application Code Guidelines
 
 - Code implements the approved scope from `srs_final.md`; candidate-only ideas in `feature.md` are not implementable.
-- Work through `docs/40_delivery/conductor_work_packages.md` one WP at a time; respect each WP's 제외 list. Start at WP-001.
+- Work through `docs/40_delivery/conductor_work_packages.md` one WP at a time; respect each WP's 제외 list.
 - Reference IDs in commits/PRs (`Refs: WP-002 FR-TOK-001`) and in test names (`FR-TOK-001 AC-1: ...`) for the FR/AC they verify.
 - After each completed WP, update `docs/40_delivery/conductor_implementation_traceability.md` (status, commit/PR, verification result, FR-to-code mapping).
 - Never port the source repo's domain components (`.thread-page`, `.approval-card-*`, `.run-summary`, `.tool-grid`). They are excluded by F-X-009.
