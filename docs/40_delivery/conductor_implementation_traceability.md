@@ -1,6 +1,6 @@
 # Conductor Design System 구현 추적 원장
 
-> 상태: review | 버전: v1.03 | 갱신일: 2026-12-21
+> 상태: review | 버전: v1.04 | 갱신일: 2026-12-22
 
 ## 1. 목적과 갱신 규칙
 
@@ -1002,7 +1002,8 @@ CR-042가 등록한 DEV-046을 재현·측정해, W-020의 화면 QA 실패 6건
 | PR 5 · jsdom 31, size-limit 14 (2026-12-21) | 기준 main `b46f2b0`. jsdom ^31.3.0(react·docs), size-limit·@size-limit/esbuild·@size-limit/file 14.3.0(루트). lockfile 189줄 추가·531줄 삭제(size-limit 14의 의존성 정리). 검증(로컬, Node 22.24.0): build 뒤 세 패키지 `dist` 83개 파일이 갱신 전과 같다. typecheck, lint, lint:deps, check:api, test 968, test:a11y 422(1 skip), lint:tokens, check:contrast, size 통과. size-limit 11과 14가 같은 dist에서 Button 1366 B·index.css 16506 B로 같다. `Dockerfile.visual` 이미지(playwright v1.61.1-noble) Node는 v24.17.0 |
 | tsup 9 (2026-12-21) | 사용자 결정 "Add tsup 9"로 PR 5에 더한다. tsup ^9.0.0(tokens·react). 로컬 빌드: JS 동일, `.d.ts` 32개에서 inline `type` export가 별도 `export type { … }` 문으로 나뉜다(다른 줄 0). 검증(로컬, Node 22.24.0): typecheck, lint, lint:deps, check:api, test 968, test:a11y 422(1 skip), lint:tokens, check:contrast, size, `check:consumer`(vite18·vite19·next19·vite8 tarball 설치·typecheck·빌드 통과) |
 | PR 5 CI · 1.0.1 발행 (2026-12-21) | PR #140 CI 6잡 통과(head `3576f6b`), 병합 `6088336`(사용자 지시 "140 병합"). main CI #413, Release #195(version 잡이 Version packages #141을 열었다), Deploy Docs #142 통과. #141(head `c6f6026`, bot PR이라 check run 없음)은 세 패키지를 1.0.0 → 1.0.1로 올리고 두 changeset을 CHANGELOG로 옮겼다. 사용자 지시("Merge and publish 1.0.1")로 병합 `0b709fc`, main CI #415, Release #196, Deploy Docs #143 통과. Release #197(workflow_dispatch, run 50927608960, main `0b709fc`, 2026-12-21T23:41Z) publish 잡 `node: v22.24.0` 통과: npm `latest` tokens·css·react 1.0.1, 세 버전 SLSA provenance, annotated 태그 `@conductor-by-89soone/{tokens,css,react}@1.0.1` → `0b709fc`(origin). 받은 tarball의 `dist`는 main `0b709fc`의 로컬 빌드와 파일 단위로 같다. `fixed` 확인: tokens·react patch changeset만으로 세 패키지가 함께 1.0.1이 되었고, css CHANGELOG `## 1.0.1`은 `Updated dependencies` 줄뿐이다 |
-| 남은 도구 | TypeScript 7(typescript-eslint 8.74 peer `<6.1.0` 먼저 확인), Playwright 1.65(`Dockerfile.visual`·기준 이미지), @changesets/cli 3, @types/node. jsdom 31·size-limit 14·tsup 9는 PR 5(2026-12-21) |
+| PR 6 · TypeScript 6.0 (2026-12-22) | 기준 main `46a2ec1`. typescript ~6.0.3. `tsconfig.base.json`: `baseUrl` 제거, `types: ["node"]`. `packages/react/tsconfig.json`: `noUncheckedSideEffectImports: false`. TS 7.1.2 시험(되돌림): tsup 9 빌드 실패(`parseJsonConfigFileContent is not a function`), typescript-eslint "does not support TS 7.0", typecheck `TS5102 baseUrl`. 검증(로컬, Node 22.24.0, TS 6.0.3): build 뒤 `dist`가 npm 1.0.1 tarball과 같다(세 패키지 diff 0). typecheck, lint, lint:deps, check:api, test 968, test:a11y 422(1 skip), lint:tokens, check:contrast, size, check:consumer(4개) 통과. typescript peer 경고 0 |
+| 남은 도구 | TypeScript 7(tsup 9의 컴파일러 API 사용과 typescript-eslint `<6.1.0`이 막는다, PR 6), Playwright 1.65(`Dockerfile.visual`·기준 이미지), @changesets/cli 3, @types/node. jsdom 31·size-limit 14·tsup 9는 PR 5(2026-12-21) |
 
 ### CR-090 보안 권고 정리: cross-spawn, react-router (2026-12-01)
 

@@ -1,4 +1,9 @@
 {
   "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Browser tests import Conductor stylesheets for their side effect. TypeScript 6 checks
+    // such imports by default and finds no declarations for a .css file (CR-089).
+    "noUncheckedSideEffectImports": false
+  },
   "include": ["src"]
 }

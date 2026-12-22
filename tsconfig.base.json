@@ -16,7 +16,7 @@
     "noUnusedParameters": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "baseUrl": ".",
+    "types": ["node"],
     "paths": {
       "@conductor-by-89soone/tokens": ["./packages/tokens/src/index.ts"],
       "@conductor-by-89soone/react": ["./packages/react/src/index.ts"]
